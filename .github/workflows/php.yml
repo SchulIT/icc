@@ -34,11 +34,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
-      - name: Setup Node/NPM
-        uses: actions/setup-node@v6
-        with:
-          node-version: 22
-
       - name: Setup PHP
         uses: shivammathur/setup-php@verbose
         with:
@@ -70,11 +65,11 @@ jobs:
       - name: Create SAML certificate
         run: php bin/console app:create-certificate saml DE Nordrhein-Westfalen Aachen SchulIT "SchulIT IT" schulit.de admin@schulit.de
 
-      - name: NPM install
-        run: npm install
+      - name: Install JS/CSS dependencies
+        run: php bin/console importmap:install
 
-      - name: NPM build
-        run: npm run build
+      - name: Copy assets
+        run: php bin/console asset-map:compile
 
       - name: Run assets:install
         run: php bin/console assets:install

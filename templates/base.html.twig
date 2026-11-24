@@ -1,7 +1,10 @@
 {% extends '@Common/base.html.twig' %}
 
 {% block css %}
-    <link rel="stylesheet" href="{{ asset('build/app.css') }}" type="text/css" />
+    <link rel="stylesheet" href="{{ preload(asset('bundles/common/app.css')) }}" type="text/css">
+    <link rel="stylesheet" href="{{ preload(asset('vendor/@fortawesome/fontawesome-free/css/all.css')) }}" type="text/css">
+    <link rel="stylesheet" href="{{ preload(asset('vendor/tom-select/dist/css/tom-select.bootstrap5.min.css')) }}" type="text/css">
+    <link rel="stylesheet" href="{{ preload(asset('vendor/choices.js/public/assets/styles/choices.min.css')) }}" type="text/css">
 
     {% set customCSS = customCSS() %}
     {% if customCSS is not empty %}
@@ -12,5 +15,12 @@
 {% endblock %}
 
 {% block javascript %}
-    <script src="{{ asset('build/app.js') }}"></script>
+    <script src="{{ asset('polyfill.js') }}"></script>
+    <script src="{{ asset('menu.js') }}"></script>
+    <script src="{{ asset('dropdown-polyfill.js') }}"></script>
+    <script src="{{ asset('table-collapse.js') }}"></script>
+
+    {% block importmap %}
+        {{ importmap(['app']) }}
+    {% endblock %}
 {% endblock %}

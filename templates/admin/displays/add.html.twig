@@ -2,8 +2,8 @@
 
 {% block title %}{{ 'admin.displays.add.label'|trans }}{% endblock %}
 
-{% block post_javascript %}
-    <script src="{{ asset('build/picker.js') }}"></script>
+{% block importmap %}
+    {{ importmap(['app', 'picker']) }}
 {% endblock %}
 
 {% block breadcrumb %}

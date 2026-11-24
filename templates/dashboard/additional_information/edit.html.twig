@@ -1,7 +1,7 @@
 {% extends "main.html.twig" %}
 
-{% block post_javascript %}
-    <script src="{{ asset('build/editor.js') }}"></script>
+{% block importmap %}
+    {{ importmap(['app', 'editor']) }}
 {% endblock %}
 
 {% block title %}{{ 'dashboard.additional_information.edit.label'|trans }}{% endblock %}

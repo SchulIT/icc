@@ -195,9 +195,11 @@
 
 {% endblock %}
 
-{% block post_javascript %}
-    <script src="{{ asset('build/export-book.js') }}"></script>
+{% block importmap %}
+    {{ importmap(['app', 'export-book']) }}
+{% endblock %}
 
+{% block post_javascript %}
     <div class="modal fade" id="export-modal">
         <div class="modal-dialog">
             <div class="modal-content">

@@ -1,4 +1,4 @@
-import TomSelect from "tom-select/dist/js/tom-select.complete";
+import TomSelect from "tom-select";
 
 const symfonyUxAutocompleteUrlAttributeName = 'data-symfony--ux-autocomplete--autocomplete-url-value';
 const symfonyUxAutocompleteNoMoreResultsFoundAttributeName = 'data-symfony--ux-autocomplete--autocomplete-no-results-found-text-value';

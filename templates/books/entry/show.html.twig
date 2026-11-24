@@ -1,8 +1,7 @@
 {% extends "main.html.twig" %}
 
-{% block post_javascript %}
-    <script src="{{ asset('build/editor.js') }}"></script>
-    <script src="{{ asset('build/entry.js') }}"></script>
+{% block importmap %}
+    {{ importmap(['app', 'editor', 'entry']) }}
 {% endblock %}
 
 {% block title %}{{ entry.tuition.subject }} [{{ entry.tuition.name }}]{% endblock %}

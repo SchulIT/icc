@@ -7,8 +7,6 @@
     <meta http-equiv="refresh" content="{{ display.refreshTime }}">
     {% block meta %}{% endblock %}
     <title>{{ config.name }} | {{ display.name }}</title>
-
-    <link rel="stylesheet" href="{{ asset('build/display.css') }}">
 </head>
 
 <body class="d-flex flex-column p-3 h-100">
@@ -129,6 +127,11 @@
         </div>
     </div>
 
-<script src="{{ asset('build/display.js') }}"></script>
+    <script src="{{ asset('polyfill.js') }}"></script>
+    <script src="{{ asset('menu.js') }}"></script>
+    <script src="{{ asset('dropdown-polyfill.js') }}"></script>
+    <script src="{{ asset('table-collapse.js') }}"></script>
+
+    {{ importmap(['app', 'display']) }}
 </body>
 </html>

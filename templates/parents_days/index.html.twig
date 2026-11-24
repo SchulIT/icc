@@ -354,9 +354,6 @@
     </div>
 {% endblock %}
 
-{% block javascript %}
-    {{ parent() }}
-    {% if app.user.isStudentOrParent %}
-    <script src="{{ asset('build/parents_day.js') }}"></script>
-    {% endif %}
+{% block importmap %}
+    {{ importmap(['app', 'parents_day']) }}
 {% endblock %}

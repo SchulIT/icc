@@ -1,16 +1,11 @@
-require('../css/app.scss');
+import "../styles/app.css";
 
 import Choices from "choices.js";
 import { v4 as uuidv4 } from 'uuid';
 import { DataTable } from "simple-datatables";
 import { Modal, Tooltip, Popover } from "bootstrap";
+import ClipboardJS from "clipboard";
 
-let ClipboardJS = require('clipboard');
-
-require('../../vendor/schulit/common-bundle/assets/js/polyfill');
-require('../../vendor/schulit/common-bundle/assets/js/menu');
-require('../../vendor/schulit/common-bundle/assets/js/icon-picker');
-require('../../vendor/schulit/common-bundle/assets/js/dropdown-polyfill');
 
 document.addEventListener('DOMContentLoaded', function() {
 

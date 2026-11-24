@@ -1,4 +1,4 @@
-import TomSelect from "tom-select/dist/js/tom-select.complete";
+import TomSelect from "tom-select"
 
 for(let $element of document.querySelectorAll('[data-checklist-target]')) {
     let formSelector = $element.getAttribute('data-checklist-target');

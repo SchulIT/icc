@@ -9,7 +9,8 @@
         {% include "timetable/_title.html.twig" %}
     </title>
 
-    <link rel="stylesheet" type="text/css" href="{{ asset('build/timetable.css') }}" />
+    <link rel="stylesheet" href="{{ preload(asset('vendor/bootstrap/dist/css/bootstrap.min.css')) }}" type="text/css">
+    <link rel="stylesheet" href="{{ preload(asset('styles/timetable.css')) }}" type="text/css">
 
     {% block head %}{% endblock %}
 </head>

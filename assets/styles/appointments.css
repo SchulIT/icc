@@ -1,0 +1,17 @@
+.fc.fc-bootstrap {
+    a.fc-event {
+        padding: 5px;
+    }
+}
+
+.fc {
+    table {
+        th, td {
+            padding: 0 !important;
+        }
+    }
+
+    .fc-event {
+        padding: 0.25rem;
+    }
+}

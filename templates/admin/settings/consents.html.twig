@@ -2,10 +2,8 @@
 
 {% block title %}{{ 'admin.settings.consents.label'|trans }}{% endblock %}
 
-{% block javascript %}
-    {{ parent() }}
-
-    <script src="{{ asset('build/editor.js') }}"></script>
+{% block importmap %}
+    {{ importmap(['app', 'editor']) }}
 {% endblock %}
 
 {% block breadcrumb %}

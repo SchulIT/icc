@@ -9,14 +9,8 @@
     </ol>
 {% endblock %}
 
-{% block post_javascript %}
-    <script src="{{ asset('build/appointments.js') }}"></script>
-{% endblock %}
-
-{% block css %}
-    {{ parent() }}
-
-    <link rel="stylesheet" href="{{ asset('build/appointments.css') }}" type="text/css">
+{% block importmap %}
+    {{ importmap(['app', 'appointments']) }}
 {% endblock %}
 
 {% block content %}

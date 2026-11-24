@@ -1,7 +1,7 @@
-let JSZip = require('jszip');
-let JsZipUtils = require('jszip-utils');
-let axios = require('axios');
-import { saveAs } from 'file-saver';
+import JSZip from "jszip";
+import JsZipUtils from "jszip-utils";
+import axios from "axios";
+import saveAs from 'file-saver';
 
 document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('download').addEventListener('click', async function(event) {

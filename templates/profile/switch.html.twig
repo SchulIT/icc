@@ -4,10 +4,8 @@
 
 {% block switch_active %}active{% endblock %}
 
-{% block javascript %}
-    {{ parent() }}
-
-    <script src="{{ asset('build/autocomplete.js') }}"></script>
+{% block importmap %}
+    {{ importmap(['app', 'autocomplete']) }}
 {% endblock %}
 
 {% block profile_card_body %}

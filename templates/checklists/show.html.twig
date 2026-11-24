@@ -2,9 +2,8 @@
 
 {% block title %}{{ checklist.title }}{% endblock %}
 
-{% block post_javascript %}
-    <script src="{{ asset('build/collection.js') }}"></script>
-    <script src="{{ asset('build/checklist.js') }}"></script>
+{% block importmap %}
+    {{ importmap(['app', 'collection', 'checklist']) }}
 {% endblock %}
 
 {% block breadcrumb %}

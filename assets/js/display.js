@@ -1,4 +1,4 @@
-require('../css/display.scss');
+import "../styles/display.css";
 
 let timeSelector = '#time';
 

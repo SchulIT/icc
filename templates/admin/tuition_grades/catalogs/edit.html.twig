@@ -12,9 +12,8 @@
     </ol>
 {% endblock %}
 
-{% block post_javascript %}
-    <script src="{{ asset('build/collection.js') }}"></script>
-    <script src="{{ asset('build/picker.js') }}"></script>
+{% block importmap %}
+    {{ importmap(['app', 'collection', 'picker']) }}
 {% endblock %}
 
 {% block inner %}

@@ -1,7 +1,7 @@
 {% extends "admin/_main.html.twig" %}
 
-{% block post_javascript %}
-    <script src="{{ asset('build/zipper.js') }}"></script>
+{% block importmap %}
+    {{ importmap(['app', 'zipper']) }}
 {% endblock %}
 
 {% block title %}{{ 'messages.uploads.label'|trans }}{% endblock %}

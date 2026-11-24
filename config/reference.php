@@ -283,7 +283,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         }>,
  *     },
  *     asset_mapper?: bool|array{ // Asset Mapper configuration
- *         enabled?: bool|Param, // Default: false
+ *         enabled?: bool|Param, // Default: true
  *         paths?: Param|string|array<string, scalar|Param|null>,
  *         excluded_patterns?: list<scalar|Param|null>,
  *         exclude_dotfiles?: bool|Param, // If true, any files starting with "." will be excluded from the asset mapper. // Default: true
@@ -472,7 +472,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     },
  *     disallow_search_engine_index?: bool|Param, // Enabled by default when debug is enabled. // Default: true
  *     http_client?: bool|array{ // HTTP Client configuration
- *         enabled?: bool|Param, // Default: false
+ *         enabled?: bool|Param, // Default: true
  *         max_host_connections?: int|Param, // The maximum number of connections to a single host.
  *         default_options?: array{
  *             headers?: array<string, mixed>,
@@ -817,11 +817,13 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             class_metadata_factory_name?: scalar|Param|null, // Default: "Doctrine\\ORM\\Mapping\\ClassMetadataFactory"
  *             default_repository_class?: scalar|Param|null, // Default: "Doctrine\\ORM\\EntityRepository"
  *             auto_mapping?: scalar|Param|null, // Default: false
+ *             auto_discover_entities?: bool|Param|null, // Registers all entity classes discovered by the container scan, removing the need for explicit "mappings". When not set, enabled if neither "mappings" nor "auto_mapping" is configured and Symfony 8.2 and doctrine/orm 3.6 are available. // Default: null
  *             naming_strategy?: scalar|Param|null, // Default: "doctrine.orm.naming_strategy.default"
  *             quote_strategy?: scalar|Param|null, // Default: "doctrine.orm.quote_strategy.default"
  *             typed_field_mapper?: scalar|Param|null, // Default: "doctrine.orm.typed_field_mapper.default"
  *             entity_listener_resolver?: scalar|Param|null, // Default: null
  *             fetch_mode_subselect_batch_size?: scalar|Param|null,
+ *             use_schema_editor_api?: bool|Param|null, // Set to "true" or "false" to explicitly opt in or out of the schema editor API for schema generation. Requires doctrine/dbal 4.5 or higher and doctrine/orm 3.8 or higher. // Default: null
  *             repository_factory?: scalar|Param|null, // Default: "doctrine.orm.container_repository_factory"
  *             schema_ignore_classes?: list<scalar|Param|null>,
  *             validate_xml_mapping?: bool|Param, // Set to "true" to opt-in to the new mapping driver mode that was added in Doctrine ORM 2.14 and will be mandatory in ORM 3.0. See https://github.com/doctrine/orm/pull/6728. // Default: false
@@ -859,7 +861,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *                 mapping?: scalar|Param|null, // Default: true
  *                 type?: scalar|Param|null,
  *                 dir?: scalar|Param|null,
- *                 alias?: scalar|Param|null,
+ *                 alias?: scalar|Param|null, // Deprecated: The "doctrine.orm.entity_managers..mappings..alias.alias" option is deprecated and will be removed in DoctrineBundle 4.0, as Doctrine ORM no longer supports entity namespace aliases.
  *                 prefix?: scalar|Param|null,
  *                 is_bundle?: bool|Param,
  *             }>,
@@ -1901,16 +1903,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         }>,
  *     },
  * }
- * @psalm-type WebpackEncoreConfig = array{
- *     output_path?: scalar|Param|null, // The path where Encore is building the assets - i.e. Encore.setOutputPath()
- *     crossorigin?: false|"anonymous"|"use-credentials"|Param, // crossorigin value when Encore.enableIntegrityHashes() is used, can be false (default), anonymous or use-credentials // Default: false
- *     preload?: bool|Param, // preload all rendered script and link tags automatically via the http2 Link header. // Default: false
- *     cache?: bool|Param, // Enable caching of the entry point file(s) // Default: false
- *     strict_mode?: bool|Param, // Throw an exception if the entrypoints.json file is missing or an entry is missing from the data // Default: true
- *     builds?: array<string, scalar|Param|null>,
- *     script_attributes?: array<string, scalar|Param|null>,
- *     link_attributes?: array<string, scalar|Param|null>,
- * }
  * @psalm-type VichUploaderConfig = array{
  *     default_filename_attribute_suffix?: scalar|Param|null, // Default: "_name"
  *     db_driver?: scalar|Param|null,
@@ -2160,7 +2152,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     oneup_flysystem?: OneupFlysystemConfig,
  *     jms_serializer?: JmsSerializerConfig,
  *     nelmio_api_doc?: NelmioApiDocConfig,
- *     webpack_encore?: WebpackEncoreConfig,
  *     vich_uploader?: VichUploaderConfig,
  *     eight_points_guzzle?: EightPointsGuzzleConfig,
  *     bazinga_js_translation?: BazingaJsTranslationConfig,
@@ -2191,7 +2182,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         oneup_flysystem?: OneupFlysystemConfig,
  *         jms_serializer?: JmsSerializerConfig,
  *         nelmio_api_doc?: NelmioApiDocConfig,
- *         webpack_encore?: WebpackEncoreConfig,
  *         vich_uploader?: VichUploaderConfig,
  *         eight_points_guzzle?: EightPointsGuzzleConfig,
  *         bazinga_js_translation?: BazingaJsTranslationConfig,
@@ -2220,7 +2210,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         oneup_flysystem?: OneupFlysystemConfig,
  *         jms_serializer?: JmsSerializerConfig,
  *         nelmio_api_doc?: NelmioApiDocConfig,
- *         webpack_encore?: WebpackEncoreConfig,
  *         vich_uploader?: VichUploaderConfig,
  *         eight_points_guzzle?: EightPointsGuzzleConfig,
  *         bazinga_js_translation?: BazingaJsTranslationConfig,
@@ -2252,7 +2241,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         dama_doctrine_test?: DamaDoctrineTestConfig,
  *         jms_serializer?: JmsSerializerConfig,
  *         nelmio_api_doc?: NelmioApiDocConfig,
- *         webpack_encore?: WebpackEncoreConfig,
  *         vich_uploader?: VichUploaderConfig,
  *         eight_points_guzzle?: EightPointsGuzzleConfig,
  *         bazinga_js_translation?: BazingaJsTranslationConfig,

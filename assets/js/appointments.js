@@ -1,16 +1,16 @@
-require('../css/appointments.scss');
+import "../styles/appointments.css";
+import '@fullcalendar/bootstrap5/theme.css'
 
-import { Calendar } from "@fullcalendar/core";
-import dayGridPlugin from '@fullcalendar/daygrid'
-import timeGridPlugin from '@fullcalendar/timegrid'
-import listPlugin from '@fullcalendar/list'
-import interactionPlugin from '@fullcalendar/interaction'
-import bootstrapPlugin from '@fullcalendar/bootstrap5';
-import deLocale from '@fullcalendar/core/locales/de';
+import { Calendar } from "fullcalendar";
+import dayGridPlugin from 'fullcalendar/daygrid';
+import timeGridPlugin from 'fullcalendar/timegrid';
+import listPlugin from 'fullcalendar/list';
+import interactionPlugin from "fullcalendar/interaction";
+
+import bootstrapPlugin from '@fullcalendar/bootstrap5'
+import deLocale from 'fullcalendar/locales/de';
 import Choices from "choices.js";
-import Popover from "bootstrap/js/dist/popover";
-
-require('@fullcalendar/core/locales-all');
+import {Popover} from "bootstrap"
 
 document.addEventListener('DOMContentLoaded', function () {
     let options = {

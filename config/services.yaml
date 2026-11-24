@@ -286,11 +286,6 @@ services:
         tags:
             - { name: monolog.processor }
 
-    # TWIG
-    App\Infrastructure\Twig\WebpackEntryCssSourceExtension:
-        bind:
-            $publicDir: '%kernel.project_dir%/public'
-
 
     SchulIT\CommonBundle\Http\AttributeResolver: ~
     SchulIT\CommonBundle\Http\HttpNotFoundExceptionSubscriber: ~

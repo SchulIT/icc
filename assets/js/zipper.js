@@ -1,6 +1,6 @@
-let JSZip = require('jszip');
-let JsZipUtils = require('jszip-utils');
-import { saveAs } from 'file-saver';
+import JSZip from "jszip";
+import JsZipUtils from "jszip-utils";
+import  saveAs from 'file-saver';
 
 function urlToPromise(url) {
     return new Promise(function(resolve, reject) {

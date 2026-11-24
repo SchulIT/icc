@@ -24,7 +24,7 @@
         <meta charset="utf-8">
         <title>{{ 'editor.links.header'|trans }}</title>
 
-        <link rel="stylesheet" href="{{ asset('build/app.css') }}" type="text/css" />
+        <link rel="stylesheet" href="{{ preload(asset('bundles/common/app.css')) }}" type="text/css">
     </head>
 
     <body>
@@ -81,5 +81,10 @@
         </div>
     </body>
 
-    <script src="{{ asset('build/app.js') }}"></script>
+    <script src="{{ asset('polyfill.js') }}"></script>
+    <script src="{{ asset('menu.js') }}"></script>
+    <script src="{{ asset('dropdown-polyfill.js') }}"></script>
+    <script src="{{ asset('table-collapse.js') }}"></script>
+
+    {{ importmap(['app']) }}
 </html>

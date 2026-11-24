@@ -122,9 +122,12 @@
 
 {% endblock %}
 
+{% block importmap %}
+    {{ importmap(['app', 'parents_day']) }}
+{% endblock %}
+
 {% block javascript %}
     {{ parent() }}
-    <script src="{{ asset('build/parents_day.js') }}"></script>
     <script>
         function checkAll() {
             for(let checkbox of document.querySelectorAll('[data-check-all=not_necessary]')) {

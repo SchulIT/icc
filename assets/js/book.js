@@ -1,15 +1,15 @@
-import { createApp } from 'vue'
-import axios from 'axios'
-import VueAxios from "vue-axios";
+import { createApp } from 'vue/dist/vue.esm-browser.prod';
+import axios from 'axios';
+import VueAxios from 'vue-axios';
 
-import Translations from "./plugins/trans";
-import LessonCancelBulkButton from "./components/book/LessonCancelBulkButton";
-import LessonAttendanceInfo from "./components/book/LessonAttendanceInfo";
-import Entry from "./components/entry/Entry";
-import SuppressButton from "./components/integrity_check/SuppressButton.js";
-import Attendance from "./components/student/Attendance";
-import AttendanceOverview from "./components/student/AttendanceOverview.js";
-import Students from "./components/entry/Students";
+import Translations from './plugins/trans.js';
+import LessonCancelBulkButton from './components/book/LessonCancelBulkButton.js';
+import LessonAttendanceInfo from './components/book/LessonAttendanceInfo.js';
+import Entry from './components/entry/Entry.js';
+import SuppressButton from './components/integrity_check/SuppressButton.js';
+import Attendance from './components/student/Attendance.js';
+import AttendanceOverview from './components/student/AttendanceOverview.js';
+import Students from './components/entry/Students.js';
 
 const app = createApp({
     components: {

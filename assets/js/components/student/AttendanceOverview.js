@@ -1,6 +1,4 @@
-import Modal from 'bootstrap/js/dist/modal';
-import Toast from 'bootstrap/js/dist/toast';
-import {comment} from "postcss";
+import { Modal, Toast } from "bootstrap";
 
 export default {
   name: 'attendance_overview',
@@ -106,7 +104,6 @@ export default {
     });
   },
   methods: {
-    comment,
     toDate(dateAsString) {
       return new Date(dateAsString);
     },

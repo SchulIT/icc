@@ -12,10 +12,8 @@
     </ol>
 {% endblock %}
 
-{% block javascript %}
-    {{ parent() }}
-
-    <script src="{{ asset('build/collection.js') }}"></script>
+{% block importmap %}
+    {{ importmap(['app', 'collection']) }}
 {% endblock %}
 
 {% block inner %}

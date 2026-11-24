@@ -79,6 +79,6 @@
     {{ form_end(form) }}
 {% endblock %}
 
-{% block post_javascript %}
-    <script src="{{ asset('build/collection.js') }}"></script>
+{% block importmap %}
+    {{ importmap(['app', 'collection']) }}
 {% endblock %}

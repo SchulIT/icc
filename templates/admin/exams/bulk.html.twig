@@ -11,8 +11,8 @@
     </ol>
 {% endblock %}
 
-{% block post_javascript %}
-    <script src="{{ asset('build/tuition-choice-filter.js') }}"></script>
+{% block importmap %}
+    {{ importmap(['app', 'tuition-choice-filter']) }}
 {% endblock %}
 
 {% block inner %}

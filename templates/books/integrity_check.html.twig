@@ -219,6 +219,6 @@
 
 {% endblock %}
 
-{% block post_javascript %}
-    <script src="{{ asset('build/book.js') }}"></script>
+{% block importmap %}
+    {{ importmap(['app', 'book']) }}
 {% endblock %}

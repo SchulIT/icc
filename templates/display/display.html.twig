@@ -7,8 +7,6 @@
     <meta http-equiv="refresh" content="{{ display.refreshTime }}">
     {% block meta %}{% endblock %}
     <title>{{ config.name }} | {{ display.name }}</title>
-
-    <link rel="stylesheet" href="{{ asset('build/display.css') }}">
 </head>
 
 {% import "_macros/replacement.html.twig" as _macro %}
@@ -308,7 +306,11 @@
         </div>
     </div>
 
+    <script src="{{ asset('polyfill.js') }}"></script>
+    <script src="{{ asset('menu.js') }}"></script>
+    <script src="{{ asset('dropdown-polyfill.js') }}"></script>
+    <script src="{{ asset('table-collapse.js') }}"></script>
 
-<script src="{{ asset('build/display.js') }}"></script>
+    {{ importmap(['app', 'display']) }}
 </body>
 </html>

@@ -1,4 +1,4 @@
-import Modal from 'bootstrap/js/dist/modal';
+import {Modal} from "bootstrap";
 
 export default {
   name: 'lesson_cancel_bulk_button',

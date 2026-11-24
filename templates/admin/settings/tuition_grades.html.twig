@@ -11,8 +11,8 @@
     </ol>
 {% endblock %}
 
-{% block post_javascript %}
-    <script src="{{ asset('build/gradebook.js') }}"></script>
+{% block importmap %}
+    {{ importmap(['app', 'gradebook']) }}
 {% endblock %}
 
 {% block settings_content %}

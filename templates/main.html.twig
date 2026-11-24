@@ -80,7 +80,10 @@
 {% endblock %}
 
 {% block css %}
-    <link rel="stylesheet" href="{{ preload(asset('build/app.css')) }}" type="text/css" >
+    <link rel="stylesheet" href="{{ preload(asset('bundles/common/app.css'), { as: 'style' }) }}" type="text/css">
+    <link rel="stylesheet" href="{{ preload(asset('vendor/@fortawesome/fontawesome-free/css/all.css'), { as: 'style' }) }}" type="text/css">
+    <link rel="stylesheet" href="{{ preload(asset('vendor/tom-select/dist/css/tom-select.bootstrap5.min.css'), { as: 'style' }) }}" type="text/css">
+    <link rel="stylesheet" href="{{ preload(asset('vendor/choices.js/public/assets/styles/choices.min.css'), { as: 'style' }) }}" type="text/css">
 
     {% set customCSS = customCSS() %}
     {% if customCSS is not empty %}
@@ -91,5 +94,12 @@
 {% endblock %}
 
 {% block javascript %}
-<script src="{{ preload(asset('build/app.js')) }}"></script>
+    <script src="{{ preload(asset('polyfill.js'), { as: 'script' }) }}"></script>
+    <script src="{{ preload(asset('menu.js'), { as: 'script' }) }}"></script>
+    <script src="{{ preload(asset('dropdown-polyfill.js'), { as: 'script' }) }}"></script>
+    <script src="{{ preload(asset('table-collapse.js'), { as: 'script' }) }}"></script>
+
+    {% block importmap %}
+        {{ importmap(['app']) }}
+    {% endblock %}
 {% endblock %}

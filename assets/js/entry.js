@@ -2,8 +2,8 @@ import { createApp } from 'vue'
 import axios from 'axios'
 import VueAxios from "vue-axios";
 
-import Translations from "./plugins/trans";
-import Students from "./components/entry/Students";
+import Translations from "./plugins/trans.js";
+import Students from "./components/entry/Students.js";
 
 const app = createApp({
     data() {

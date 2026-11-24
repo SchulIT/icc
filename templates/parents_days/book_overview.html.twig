@@ -126,7 +126,6 @@
 
 {% endblock %}
 
-{% block javascript %}
-    {{ parent() }}
-    <script src="{{ asset('build/parents_day.js') }}"></script>
+{% block importmap %}
+    {{ importmap(['app', 'parents_day']) }}
 {% endblock %}

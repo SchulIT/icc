@@ -1,5 +1,6 @@
 import Translator from "bazinga-translator";
-const de = require('../translations/de.json');
+import dePromise from "../translations/de.json";
+const de = await dePromise;
 Translator.fromJSON(de);
 
 export default {

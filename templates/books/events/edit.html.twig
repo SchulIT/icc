@@ -11,9 +11,8 @@
     </ol>
 {% endblock %}
 
-{% block javascript %}
-    {{ parent() }}
-    <script src="{{ asset('build/book.js') }}"></script>
+{% block importmap %}
+    {{ importmap(['app', 'book']) }}
 {% endblock %}
 
 {% block content %}

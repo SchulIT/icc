@@ -2,9 +2,8 @@
 
 {% block title %}{{ 'admin.settings.student_absences.label'|trans }}{% endblock %}
 
-{% block post_javascript %}
-    <script src="{{ asset('build/editor.js') }}"></script>
-    <script src="{{ asset('build/collection.js') }}"></script>
+{% block importmap %}
+    {{ importmap(['app', 'collection', 'editor']) }}
 {% endblock %}
 
 {% block breadcrumb %}

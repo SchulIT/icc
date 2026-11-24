@@ -81,6 +81,6 @@
     </div>
 {% endblock %}
 
-{% block post_javascript %}
-    <script src="{{ asset('build/export-student-absences.js') }}"></script>
+{% block importmap %}
+    {{ importmap(['app', 'export-student-absences']) }}
 {% endblock %}

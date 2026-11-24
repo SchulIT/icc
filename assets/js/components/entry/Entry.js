@@ -1,5 +1,5 @@
-import Modal from 'bootstrap/js/dist/modal';
-import Students from "./Students";
+import {Modal} from "bootstrap";
+import Students from "./Students.js";
 import Choices from "choices.js";
 
 export default {

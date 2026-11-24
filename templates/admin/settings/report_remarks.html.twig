@@ -2,8 +2,8 @@
 
 {% block title %}{{ 'admin.settings.book.label'|trans }}{% endblock %}
 
-{% block post_javascript %}
-    <script src="{{ asset('build/editor.js') }}"></script>
+{% block importmap %}
+    {{ importmap(['app', 'editor']) }}
 {% endblock %}
 
 {% block breadcrumb %}

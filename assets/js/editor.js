@@ -27,7 +27,7 @@ import {
 import {Modal} from "bootstrap";
 
 import deTranslation from 'ckeditor5/translations/de.js';
-import 'ckeditor5/ckeditor5.css';
+import 'ckeditor5/dist/ckeditor5.min.css';
 
 class InsertInternalLink extends Plugin {
     init() {

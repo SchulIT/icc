@@ -2,9 +2,8 @@
 
 {% block title %}{{ 'admin.wiki.edit.label'|trans }}{% endblock %}
 
-{% block post_javascript %}
-    <script src="{{ asset('build/editor.js') }}"></script>
-    <script src="{{ asset('build/close-confirm.js') }}"></script>
+{% block importmap %}
+    {{ importmap(['app', 'editor', 'close-confirm']) }}
 {% endblock %}
 
 {% block breadcrumb %}

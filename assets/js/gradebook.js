@@ -1,6 +1,6 @@
-const crypto = require('easy-web-crypto');
-const xlsx = require('xlsx-populate');
-const axios = require('axios').default;
+import crypto from "easy-web-crypto";
+import xlsx from "xlsx-populate";
+import axios from "axios";
 
 let decryptedKey = null;
 let keyPassword = null;

@@ -1,0 +1,124 @@
+html,
+body {
+    font-size: 0.9rem;
+    height: 100vh;
+    min-height: auto !important;
+}
+
+body {
+    min-height: auto !important;
+}
+
+.color-rect {
+    vertical-align: baseline;
+    border-radius: .25em;
+    width: 18px;
+    height: 18px;
+    display: inline-block;
+    margin-bottom: -3px;
+}
+
+.substitution-lesson,
+.exam-lesson {
+    padding: 0.5rem !important;
+    font-weight: bold;
+
+    width: 50px;
+    min-width: 50px;
+    hyphens: auto;
+    -ms-hyphens: auto;
+    -webkit-hyphens: auto;
+
+    /*&.text-small {
+      font-size: 0.9rem;
+    }*/
+
+    .exam-date {
+        font-size: 0.8rem;
+    }
+}
+
+
+.top {
+    font-size: 1.2rem;
+    img.logo {
+        max-height: 70px;
+    }
+}
+
+.info {
+    font-size: 0.9rem;
+}
+
+.sidebar {
+    .card:last-child {
+        margin-bottom: 0;
+    }
+}
+
+.substitution,
+.exam {
+    .mx-1 {
+        margin-right: 0.5rem !important;
+        margin-left: 0.5rem !important;
+    }
+}
+
+
+.table-sticky-header {
+    border-collapse: separate;
+    border-spacing: 0;
+
+    th {
+        position: sticky;
+        top: 0;
+        background: white;
+    }
+
+    td, th {
+        border-color: var(--bs-card-border-color);
+        border-left: none;
+        border-top: none;
+    }
+}
+
+.table {
+    table-layout: fixed;
+
+    tr {
+        td {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+    }
+}
+
+.scroller {
+    overflow: hidden;
+
+    .scroller__inner {
+        width: max-content;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+
+        .scroller__duplicate {
+            display: none;
+        }
+    }
+}
+
+.scroller[data-animate="true"] .scroller__inner {
+    animation: scroll 10s linear infinite;
+
+    .scroller__duplicate {
+        display: block;
+    }
+}
+
+@keyframes scroll {
+    to {
+        transform: translate(calc(-50% - 0.5rem));
+    }
+}

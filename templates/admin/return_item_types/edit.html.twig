@@ -12,8 +12,8 @@
     </ol>
 {% endblock %}
 
-{% block post_javascript %}
-    <script src="{{ asset('build/editor.js') }}"></script>
+{% block importmap %}
+    {{ importmap(['app', 'editor']) }}
 {% endblock %}
 
 {% block inner %}

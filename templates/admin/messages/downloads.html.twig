@@ -1,7 +1,7 @@
 {% extends "admin/_main.html.twig" %}
 
-{% block post_javascript %}
-    <script src="{{ asset('build/message-downloads.js') }}"></script>
+{% block importmap %}
+    {{ importmap(['app', 'message-downloads']) }}
 {% endblock %}
 
 {% block title %}{{ 'messages.downloads.label'|trans }}{% endblock %}

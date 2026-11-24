@@ -1,7 +1,7 @@
-const crypto = require('easy-web-crypto');
-const axios = require('axios').default;
-const papa = require('papaparse');
-import { saveAs } from 'file-saver';
+import crypto from "easy-web-crypto";
+import axios from "axios";
+import papa from "papaparse";
+import saveAs from 'file-saver';
 
 let progressBar = document.getElementById('progress');
 let output = document.getElementById('output');

@@ -1,8 +1,8 @@
 import { Modal } from 'bootstrap';
 import { jsPDF } from "jspdf";
 import { applyPlugin } from "jspdf-autotable";
-const axios = require('axios');
-const crypto = require('easy-web-crypto');
+import axios from "axios";
+import crypto from "easy-web-crypto";
 
 applyPlugin(jsPDF);
 

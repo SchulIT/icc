@@ -27,11 +27,8 @@ doctrine:
                     charset: utf8mb4
                     collate: utf8mb4_unicode_ci
     orm:
-        enable_native_lazy_objects: true
         naming_strategy: doctrine.orm.naming_strategy.underscore_number_aware
         auto_mapping: true
-        controller_resolver:
-            auto_mapping: false
         dql:
             string_functions:
                 match: DoctrineExtensions\Query\Mysql\MatchAgainst

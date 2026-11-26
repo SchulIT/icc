@@ -28,7 +28,7 @@ class SubstitutionVoter extends Voter {
     /**
      * @param Substitution $subject
      */
-    protected function voteOnAttribute(string $attribute, $subject, TokenInterface $token, Vote|null $vote = null): bool {
+    protected function voteOnAttribute(string $attribute, $subject, TokenInterface $token, ?Vote $vote = null): bool {
         $threshold = $this->getDateThreshold();
 
         return $subject->getDate() <= $threshold;

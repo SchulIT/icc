@@ -115,7 +115,7 @@ class Message implements Stringable {
     #[ORM\JoinColumn(onDelete: 'CASCADE')]
     #[ORM\InverseJoinColumn(onDelete: 'CASCADE')]
     #[ORM\ManyToMany(targetEntity: StudyGroup::class)]
-    #[ORM\OrderBy(['name' => 'ASC'])]
+    #[ORM\OrderBy(['name' => SortDirection::Ascending])]
     #[SubsetOf(propertyPath: 'studyGroups')]
     private $downloadEnabledStudyGroups;
 
@@ -139,7 +139,7 @@ class Message implements Stringable {
     #[ORM\JoinColumn(onDelete: 'CASCADE')]
     #[ORM\InverseJoinColumn(onDelete: 'CASCADE')]
     #[ORM\ManyToMany(targetEntity: StudyGroup::class)]
-    #[ORM\OrderBy(['name' => 'ASC'])]
+    #[ORM\OrderBy(['name' => SortDirection::Ascending])]
     #[SubsetOf(propertyPath: 'studyGroups')]
     private $uploadEnabledStudyGroups;
 
@@ -179,7 +179,7 @@ class Message implements Stringable {
     #[ORM\JoinColumn(onDelete: 'CASCADE')]
     #[ORM\InverseJoinColumn(onDelete: 'CASCADE')]
     #[ORM\ManyToMany(targetEntity: StudyGroup::class)]
-    #[ORM\OrderBy(['name' => 'ASC'])]
+    #[ORM\OrderBy(['name' => SortDirection::Ascending])]
     #[SubsetOf(propertyPath: 'studyGroups')]
     private $confirmationRequiredStudyGroups;
 
@@ -219,7 +219,7 @@ class Message implements Stringable {
     #[ORM\JoinColumn(onDelete: 'CASCADE')]
     #[ORM\InverseJoinColumn(onDelete: 'CASCADE')]
     #[ORM\ManyToMany(targetEntity: StudyGroup::class)]
-    #[ORM\OrderBy(['name' => 'ASC'])]
+    #[ORM\OrderBy(['name' => SortDirection::Ascending])]
     #[SubsetOf(propertyPath: 'studyGroups')]
     private $pollStudyGroups;
 

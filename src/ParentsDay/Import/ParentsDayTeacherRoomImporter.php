@@ -14,8 +14,7 @@ use League\Csv\Reader;
 readonly class ParentsDayTeacherRoomImporter {
     public function __construct(
         private ParentsDayTeacherRoomRepositoryInterface $repository,
-        private TeacherRepositoryInterface $teacherRepository,
-        private RoomRepositoryInterface $roomRepository
+        private TeacherRepositoryInterface $teacherRepository
     ) { }
 
     public function import(ImportRequest $request): ImportResult {
@@ -32,11 +31,6 @@ readonly class ParentsDayTeacherRoomImporter {
             fn(Teacher $teacher): string => $teacher->getAcronym()
         );
 
-        $rooms = ArrayUtils::createArrayWithKeys(
-            $this->roomRepository->findAll(),
-            fn(Room $room): string => $room->getExternalId()
-        );
-
         $importCount = 0;
         $ignoredTeachers = [ ];
         $ignoredRooms = [ ];
@@ -44,10 +38,9 @@ readonly class ParentsDayTeacherRoomImporter {
 
         foreach($reader->getRecords() as $record) {
             $teacherAcronym = $record[$request->teacherHeader];
-            $roomId = $record[$request->roomHeader];
+            $roomName = $record[$request->roomHeader];
 
             $teacher = null;
-            $room = null;
 
             if(in_array($teacherAcronym, $alreadyAddedTeachers)) {
                 continue;
@@ -57,12 +50,12 @@ readonly class ParentsDayTeacherRoomImporter {
                 $teacher = $teachers[$teacherAcronym] ?? null;
             }
 
-            if(!empty($roomId)) {
-                $room = $rooms[$roomId] ?? null;
+            if(!empty($roomName)) {
+                $room = $rooms[$roomName] ?? null;
             }
 
-            if($room === null || $teacher === null) {
-                $ignoredRooms[] = $roomId;
+            if($roomName === null || $teacher === null) {
+                $ignoredRooms[] = $roomName;
                 $ignoredTeachers[] = $teacherAcronym;
 
                 continue;
@@ -71,7 +64,7 @@ readonly class ParentsDayTeacherRoomImporter {
             $teacherRoom = (new ParentsDayTeacherRoom())
                 ->setParentsDay($request->parentsDay)
                 ->setTeacher($teacher)
-                ->setRoom($room);
+                ->setRoomName($roomName);
 
             $alreadyAddedTeachers[] = $teacherAcronym;
 

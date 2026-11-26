@@ -9,6 +9,7 @@ use App\Common\Entity\Room;
 use App\Common\Entity\Teacher;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormEvent;
 use Symfony\Component\Form\FormEvents;
@@ -32,12 +33,8 @@ class ParentsDayTeacherRoomType extends AbstractType {
                     'data-choice' => 'true'
                 ]
             ])
-            ->add('room', SortableEntityType::class, [
-                'label' => 'label.room',
-                'class' => Room::class,
-                'attr' => [
-                    'data-choice' => 'true'
-                ]
+            ->add('roomName', TextType::class, [
+                'label' => 'label.room'
             ])
             ->addEventListener(FormEvents::POST_SUBMIT, function (FormEvent $event) use($options) {
                 $data = $event->getData();

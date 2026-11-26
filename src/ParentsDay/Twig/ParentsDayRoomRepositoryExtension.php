@@ -16,7 +16,7 @@ readonly class ParentsDayRoomRepositoryExtension {
     ) { }
 
     #[AsTwigFunction('get_room_for_teacher')]
-    public function getRoomForTeacher(Teacher $teacher, ParentsDay $parentsDay): ?Room {
-        return $this->parentsDayTeacherRoomRepository->findRoomByTeacherAndParentsDay($teacher, $parentsDay);
+    public function getRoomForTeacher(Teacher $teacher, ParentsDay $parentsDay): ?string {
+        return $this->parentsDayTeacherRoomRepository->findRoomNameByTeacherAndParentsDay($teacher, $parentsDay);
     }
 }

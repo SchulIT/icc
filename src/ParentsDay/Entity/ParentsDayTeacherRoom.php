@@ -5,6 +5,7 @@ namespace App\ParentsDay\Entity;
 use App\Common\Entity\Room;
 use App\Common\Entity\Teacher;
 use App\ParentsDay\Entity\ParentsDay;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -25,10 +26,9 @@ class ParentsDayTeacherRoom {
     #[Assert\NotNull]
     private Teacher $teacher;
 
-    #[ORM\ManyToOne(targetEntity: Room::class)]
-    #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
-    #[Assert\NotNull]
-    private Room $room;
+    #[ORM\Column(type: Types::STRING, nullable: false)]
+    #[Assert\NotBlank]
+    private string|null $roomName = null;
 
     public function getParentsDay(): ParentsDay {
         return $this->parentsDay;
@@ -48,12 +48,12 @@ class ParentsDayTeacherRoom {
         return $this;
     }
 
-    public function getRoom(): Room {
-        return $this->room;
+    public function getRoomName(): ?string {
+        return $this->roomName;
     }
 
-    public function setRoom(Room $room): ParentsDayTeacherRoom {
-        $this->room = $room;
+    public function setRoomName(?string $roomName): ParentsDayTeacherRoom {
+        $this->roomName = $roomName;
         return $this;
     }
 }

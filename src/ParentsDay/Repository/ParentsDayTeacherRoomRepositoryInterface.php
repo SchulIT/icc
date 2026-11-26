@@ -13,9 +13,9 @@ interface ParentsDayTeacherRoomRepositoryInterface extends TransactionalReposito
     /**
      * @param Teacher $teacher
      * @param ParentsDay $parentsDay
-     * @return Room|null
+     * @return string|null
      */
-    public function findRoomByTeacherAndParentsDay(Teacher $teacher, ParentsDay $parentsDay): ?Room;
+    public function findRoomNameByTeacherAndParentsDay(Teacher $teacher, ParentsDay $parentsDay): ?string;
 
     /**
      * @param ParentsDay $parentsDay

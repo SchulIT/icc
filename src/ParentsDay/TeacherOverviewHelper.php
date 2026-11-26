@@ -104,7 +104,7 @@ class TeacherOverviewHelper {
                 $comments[$teacher->getId()] ?? [ ],
                 $teacherToTuitionsMap[$teacher->getId()] ?? [ ],
                 $userUuid,
-                $this->teacherRoomRepository->findRoomByTeacherAndParentsDay($teacher, $parentsDay)
+                $this->teacherRoomRepository->findRoomNameByTeacherAndParentsDay($teacher, $parentsDay)
             );
         }
 

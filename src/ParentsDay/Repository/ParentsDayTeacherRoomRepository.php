@@ -8,6 +8,7 @@ use App\ParentsDay\Entity\ParentsDayTeacherRoom;
 use App\Common\Entity\Room;
 use App\Common\Entity\Teacher;
 use App\ParentsDay\Repository\ParentsDayTeacherRoomRepositoryInterface;
+use Doctrine\ORM\NoResultException;
 use Override;
 
 class ParentsDayTeacherRoomRepository extends AbstractTransactionalRepository implements ParentsDayTeacherRoomRepositoryInterface {
@@ -41,28 +42,22 @@ class ParentsDayTeacherRoomRepository extends AbstractTransactionalRepository im
     }
 
     #[Override]
-    public function findRoomByTeacherAndParentsDay(Teacher $teacher, ParentsDay $parentsDay): ?Room {
+    public function findRoomNameByTeacherAndParentsDay(Teacher $teacher, ParentsDay $parentsDay): ?string {
         $qb = $this->em->createQueryBuilder();
 
-        return $qb
-            ->select('r')
-            ->from(Room::class, 'r')
-            ->where(
-                $qb->expr()->in(
-                    'r.id',
-                    $this->em->createQueryBuilder()
-                        ->select('trr.id')
-                        ->from(ParentsDayTeacherRoom::class, 'tr')
-                        ->leftJoin('tr.room', 'trr')
-                        ->where('tr.parentsDay = :parentsDay')
-                        ->andWhere('tr.teacher = :teacher')
-                        ->getDQL()
-                )
-            )
-            ->setParameter('parentsDay', $parentsDay)
-            ->setParameter('teacher', $teacher)
-            ->setMaxResults(1)
-            ->getQuery()
-            ->getOneOrNullResult();
+        try {
+            return $qb
+                ->select('i.roomName')
+                ->from(ParentsDayTeacherRoom::class, 'i')
+                ->where('i.parentsDay = :parentsDay')
+                ->andWhere('i.teacher = :teacher')
+                ->setParameter('parentsDay', $parentsDay)
+                ->setParameter('teacher', $teacher)
+                ->setMaxResults(1)
+                ->getQuery()
+                ->getSingleScalarResult();
+        } catch (NoResultException $e) {
+            return null;
+        }
     }
 }

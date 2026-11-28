@@ -3,19 +3,19 @@
 namespace App\ParentsDay\Controller;
 
 use App\Framework\Controller\AbstractController;
-use App\ParentsDay\Entity\ParentsDay;
 use App\Framework\Feature\Feature;
 use App\Framework\Feature\IsFeatureEnabled;
+use App\Framework\Sorting\Sorter;
+use App\ParentsDay\Entity\ParentsDay;
 use App\ParentsDay\Form\ParentsDayType;
 use App\ParentsDay\Import\ImportRequest;
 use App\ParentsDay\Import\ImportRequestType;
 use App\ParentsDay\Import\ParentsDayTeacherRoomImporter;
-use App\ParentsDay\Room\ParentsDayRoomsRequest;
-use App\ParentsDay\Room\ParentsDayRoomsRequestType;
 use App\ParentsDay\Repository\ParentsDayRepositoryInterface;
 use App\ParentsDay\Repository\ParentsDayTeacherRoomRepositoryInterface;
+use App\ParentsDay\Room\ParentsDayRoomsRequest;
+use App\ParentsDay\Room\ParentsDayRoomsRequestType;
 use App\ParentsDay\Sorting\ParentsDayTeacherRoomTeacherStrategy;
-use App\Framework\Sorting\Sorter;
 use SchulIT\CommonBundle\Form\ConfirmType;
 use SchulIT\CommonBundle\Utils\RefererHelper;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
@@ -123,9 +123,17 @@ class ParentsDayAdminController extends AbstractController {
 
         if($form->isSubmitted() && $form->isValid() && $validator->validate($roomsRequest)->count() === 0) {
             $roomRepository->beginTransaction();
+
             foreach($roomsRequest->teacherRooms as $teacherRoom) {
                 $roomRepository->persist($teacherRoom);
             }
+
+            foreach($rooms as $existingTeacherRoom) {
+                if(!in_array($existingTeacherRoom, $roomsRequest->teacherRooms)) {
+                    $roomRepository->remove($existingTeacherRoom);
+                }
+            }
+
             $roomRepository->commit();
 
             $this->addFlash('success', 'admin.parents_day.rooms.success');

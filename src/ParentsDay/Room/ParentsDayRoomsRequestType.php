@@ -25,7 +25,6 @@ class ParentsDayRoomsRequestType extends AbstractType {
                 'entry_options' => [
                     'parents_day' => $options['parents_day'],
                 ],
-                'by_reference' => false,
                 'error_bubbling' => true,
             ]);
     }

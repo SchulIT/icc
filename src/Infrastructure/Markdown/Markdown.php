@@ -11,6 +11,8 @@ class Markdown {
     }
 
     public function convertToHtml(string $markdown): string {
+        $markdown = str_replace(mb_chr(160, 'UTF-8'), ' ', $markdown);
+
         $hash = hash('sha512', $markdown);
         $key = sprintf('markdown.%s', $hash);
 

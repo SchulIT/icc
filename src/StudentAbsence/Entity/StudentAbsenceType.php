@@ -9,6 +9,7 @@ use App\Common\Entity\IdTrait;
 use App\Common\Entity\Subject;
 use App\Common\Entity\UserTypeEntity;
 use App\Common\Entity\UuidTrait;
+use Doctrine\DBAL\Types\Types;
 use Stringable;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -31,18 +32,19 @@ class StudentAbsenceType implements Stringable {
     private ?string $name = null;
 
     #[Assert\NotBlank(allowNull: true)]
-    #[Assert\Length(max: 255)]
-    #[ORM\Column(type: 'string', nullable: true)]
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $details = null;
+
+    #[Assert\NotBlank(allowNull: true)]
+    #[Assert\Length(max: 255)]
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    private ?string $badge = null;
 
     #[Assert\NotBlank]
     #[Assert\Length(max: 255)]
     #[ORM\Column(type: 'string', nullable: false)]
     private ?string $bookLabel = null;
 
-    /**
-     * @var bool
-     */
     #[ORM\Column(type: 'boolean')]
     private bool $mustApprove = false;
 
@@ -114,6 +116,15 @@ class StudentAbsenceType implements Stringable {
 
     public function setDetails(?string $details): StudentAbsenceType {
         $this->details = $details;
+        return $this;
+    }
+
+    public function getBadge(): ?string {
+        return $this->badge;
+    }
+
+    public function setBadge(?string $badge): StudentAbsenceType {
+        $this->badge = $badge;
         return $this;
     }
 

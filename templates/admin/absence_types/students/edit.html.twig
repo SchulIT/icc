@@ -3,7 +3,7 @@
 {% block title %}{{ 'admin.absence_types.edit.label'|trans }}{% endblock %}
 
 {% block importmap %}
-    {{ importmap(['app', 'collection']) }}
+    {{ importmap(['app', 'collection', 'editor']) }}
 {% endblock %}
 
 {% block breadcrumb %}
@@ -25,6 +25,7 @@
         <div class="card-body">
             {{ form_row(form.name) }}
             {{ form_row(form.details) }}
+            {{ form_row(form.badge) }}
             {{ form_row(form.bookLabel) }}
             {{ form_row(form.mustApprove)}}
             {{ form_row(form.isTypeWithZeroAbsenceLessons)}}

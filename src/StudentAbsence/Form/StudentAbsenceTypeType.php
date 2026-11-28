@@ -6,6 +6,7 @@ use App\Book\Entity\AttendanceExcuseStatus;
 use App\Book\Entity\AttendanceFlag;
 use App\Common\Entity\Subject;
 use App\Common\Form\Collection\EmailCollectionEntryType;
+use App\Common\Form\Type\MarkdownType;
 use App\Common\Form\UserTypeEntityType;
 use Doctrine\ORM\EntityRepository;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
@@ -22,8 +23,13 @@ class StudentAbsenceTypeType extends AbstractType {
             ->add('name', TextType::class, [
                 'label' => 'label.name'
             ])
-            ->add('details', TextType::class, [
+            ->add('details', MarkdownType::class, [
                 'label' => 'label.details',
+                'required' => false
+            ])
+            ->add('badge', TextType::class, [
+                'label' => 'label.badge.label',
+                'help' => 'label.badge.help',
                 'required' => false
             ])
             ->add('bookLabel', TextType::class, [

@@ -354,6 +354,9 @@ label:
     not_recurring: nicht wiederholend
     chairs: Fachschaftsvorsitz
     days: "{0} %count% Tage|{1} %count% Tag|]1,Inf[ %count% Tage"
+    badge:
+        label: Plakette
+        help: Optional. Dieser Text wird farblich neben dem eigentlichen Namen angezeigt.
 
 markdown:
     label: Markdown

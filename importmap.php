@@ -135,6 +135,7 @@ return [
     'easy-web-crypto' => ['version' => '2.0.0'],
     'editor' => ['path' => './assets/js/editor.js', 'entrypoint' => true],
     'entry' => ['path' => './assets/js/entry.js', 'entrypoint' => true],
+    'es-module-shims' => ['version' => '2.8.4'],
     'es-toolkit/compat' => ['version' => '1.52.0'],
     'escape-string-regexp' => ['version' => '5.0.0'],
     'export-book' => ['path' => './assets/js/export-book.js', 'entrypoint' => true],

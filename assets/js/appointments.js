@@ -1,4 +1,3 @@
-import "../styles/appointments.css";
 import "fullcalendar/skeleton.min.css";
 import '@fullcalendar/bootstrap5/theme.min.css';
 import "bootstrap-icons/font/bootstrap-icons.min.css";

@@ -1,3 +1,5 @@
+backup/
+files/
 docs/
 .github/
 .gitignore
@@ -9,5 +11,17 @@ README.md
 CHANGELOG-*.md
 UPGRADE-*.md
 rector.php
+phpunit.xml.dist
+phpstan.neon.dist
 
-.htaccess
+.env.local
+node_modules
+vendor
+var
+
+saml/*.crt
+saml/*.key
+
+public/build
+public/assets
+public/bundles

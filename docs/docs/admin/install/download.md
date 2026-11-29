@@ -18,5 +18,4 @@ Dabei `1.0.0` durch die gewünschte Version ersetzt werden.
 
 ```bash
 $ composer install --no-dev --classmap-authoritative --no-scripts
-$ npm install
 ```

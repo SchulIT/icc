@@ -10,7 +10,8 @@ Nun die folgenden Kommandos ausführen, um die Installation abzuschließen:
 
 ```bash
 $ php bin/console bazinga:js-translation:dump assets/js/ --merge-domains
-$ npm run build
+$ php bin/console importmap:install
+$ php bin/console asset-map:compile
 $ php bin/console assets:install
 ```
 

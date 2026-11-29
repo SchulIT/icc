@@ -20,7 +20,7 @@ aber selbstverständlich auch auf demselben Server betrieben werden.
 * Webserver
   * Apache 2.4+ oder
   * nginx
-* PHP 8.3+ mit folgenden Erweiterungen
+* PHP 8.4+ mit folgenden Erweiterungen
   * ctype
   * curl
   * dom
@@ -40,7 +40,6 @@ aber selbstverständlich auch auf demselben Server betrieben werden.
 * MariaDB 10.4+ (ein kompatibles MySQL kann funktionieren, ist jedoch nicht getestet)
 * Composer 2+
 * Git (zum Einspielen des Quelltextes)
-* NodeJS >= 18 inkl. NPM (zum Erstellen der JavaScript- und CSS-Dateien)
 
 Die Software muss auf einer Subdomain betrieben werden. Das Betreiben in einem Unterverzeichnis wird nicht unterstützt.
 

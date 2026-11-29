@@ -13,7 +13,7 @@ class AbsenceData {
     private ?string $objective = null;
 
     #[Assert\NotBlank]
-    #[Assert\Choice(['study_group', 'teacher', 'room'])]
+    #[Assert\Choice(choices: ['study_group', 'teacher', 'room'])]
     #[Serializer\Type('string')]
     private ?string $type = null;
 

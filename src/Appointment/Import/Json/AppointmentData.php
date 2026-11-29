@@ -61,7 +61,7 @@ class AppointmentData {
      * @var string[]
      */
     #[Assert\Type('array')]
-    #[Assert\Choice(['student', 'parent', 'teacher'], multiple: true)]
+    #[Assert\Choice(choices: ['student', 'parent', 'teacher'], multiple: true)]
     #[Serializer\Type('array<string>')]
     private ?array $visibilities = null;
 

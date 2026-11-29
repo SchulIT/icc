@@ -24,6 +24,11 @@ const app = createApp({
     methods: { },
     data() {
         return { };
+    },
+    mounted() {
+        document.dispatchEvent(new CustomEvent('vue-mounted', {
+            detail: { $container: this.$el }
+        }));
     }
 });
 

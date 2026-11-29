@@ -667,9 +667,6 @@
     "symfony/polyfill-php80": {
         "version": "v1.23.1"
     },
-    "symfony/polyfill-uuid": {
-        "version": "v1.25.0"
-    },
     "symfony/process": {
         "version": "v5.3.4"
     },

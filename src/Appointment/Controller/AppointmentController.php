@@ -260,14 +260,15 @@ class AppointmentController extends AbstractControllerWithMessages {
                         'uuid' => $exam->getUuid(),
                         'allDay' => false,
                         'title' => sprintf('%s: %s', implode(', ', $grades), $tuitions),
-                        'textColor' => empty($appointmentsSettings->getExamColor()) ? '#000000' : $colorUtils->getForeground($appointmentsSettings->getExamColor()),
-                        'backgroundColor' => empty($appointmentsSettings->getExamColor()) ? '#ffffff' : $appointmentsSettings->getExamColor(),
+                        'contrastColor' => empty($appointmentsSettings->getExamColor()) ? '#000000' : $colorUtils->getForeground($appointmentsSettings->getExamColor()),
+                        'color' => empty($appointmentsSettings->getExamColor()) ? '#ffffff' : $appointmentsSettings->getExamColor(),
                         'start' => $timetableTimeHelper->getLessonStartDateTime($exam->getDate(), $exam->getLessonStart())->format('Y-m-d H:i'),
                         'end' => $timetableTimeHelper->getLessonEndDateTime($exam->getDate(), $exam->getLessonEnd())->format('Y-m-d H:i'),
                         'extendedProps' => [
                             'category' => $translator->trans('plans.exams.label'),
                             'content' => $exam->getDescription(),
-                            'view' => $view
+                            'view' => $view,
+                            'backgroundColor' => empty($appointmentsSettings->getExamColor()) ? '#ffffff' : $appointmentsSettings->getExamColor(),
                         ]
                     ];
                 }

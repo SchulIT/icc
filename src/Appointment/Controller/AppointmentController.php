@@ -174,14 +174,16 @@ class AppointmentController extends AbstractControllerWithMessages {
                 'uuid' => $appointment->getUuid(),
                 'allDay' => $appointment->isAllDay(),
                 'title' => ($appointment->isConfirmed() === false ? '(✗) ' : '') . $appointment->getTitle(),
-                'textColor' => $colorUtils->getForeground($appointment->getCategory()->getColor()),
-                'backgroundColor' => $appointment->getCategory()->getColor(),
+                'color' => $appointment->getCategory()->getColor(),
+                'contrastColor' => $colorUtils->getForeground($appointment->getCategory()->getColor()),
                 'start' => $appointment->getStart()->format($appointment->isAllDay() ? 'Y-m-d' : 'Y-m-d H:i'),
                 'end' => $appointment->getEnd()->format($appointment->isAllDay() ? 'Y-m-d' : 'Y-m-d H:i'),
                 'extendedProps' => [
                     'category'=> $appointment->getCategory()->getName(),
                     'content' => $appointment->getContent(),
                     'view' => $view,
+                    'textColor' => $colorUtils->getForeground($appointment->getCategory()->getColor()),
+                    'backgroundColor' => $appointment->getCategory()->getColor(),
                     'confirmation_status' => $appointment->isConfirmed() === false ? $translator->trans('label.not_confirmed') : null
                 ]
             ];

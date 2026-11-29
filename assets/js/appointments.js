@@ -1,5 +1,7 @@
 import "../styles/appointments.css";
-import '@fullcalendar/bootstrap5/theme.css'
+import "fullcalendar/skeleton.min.css";
+import '@fullcalendar/bootstrap5/theme.min.css';
+import "bootstrap-icons/font/bootstrap-icons.min.css";
 
 import { Calendar } from "fullcalendar";
 import dayGridPlugin from 'fullcalendar/daygrid';
@@ -7,7 +9,7 @@ import timeGridPlugin from 'fullcalendar/timegrid';
 import listPlugin from 'fullcalendar/list';
 import interactionPlugin from "fullcalendar/interaction";
 
-import bootstrapPlugin from '@fullcalendar/bootstrap5'
+import bootstrapPlugin from '@fullcalendar/bootstrap5';
 import deLocale from 'fullcalendar/locales/de';
 import Choices from "choices.js";
 import {Popover} from "bootstrap"
@@ -46,12 +48,12 @@ document.addEventListener('DOMContentLoaded', function () {
             center: 'title',
             end: 'dayGridMonth,timeGridWeek,timeGridDay,listWeek'
         },
-        buttonIcons: {
+        /*buttonIcons: {
             prev: ' fa fa-chevron-left',
             next: ' fa fa-chevron-right'
-        },
+        },*/
         weekNumbers: true,
-        themeSystem: 'bootstrap5',
+        //themeSystem: 'bootstrap5',
         locales: [ deLocale ],
         locale: 'de',
         eventSources: [
@@ -69,12 +71,10 @@ document.addEventListener('DOMContentLoaded', function () {
             let title = event.title;
             let content = event.extendedProps.content;
             let view = event.extendedProps.view;
-            let confirmation_status = event.extendedProps.confirmation_status;
+            let confirmation_status = event.extendedProps.confirmation_status ?? null;
 
-            let titleHtml = title + ' <span class="badge" style="background: ' + event.backgroundColor + '; color: ' + event.textColor + ';">' + event.extendedProps.category + '</span>';
+            let titleHtml = title + ' <span class="badge" style="background: ' + event.extendedProps.backgroundColor + '; color: ' + event.extendedProps.textColor + ';">' + event.extendedProps.category + '</span>';
             let contentHtml = '';
-
-            console.log(titleHtml);
 
             if(confirmation_status !== null) {
                 contentHtml += '<span class="badge text-bg-danger"><i class="fa fa-information-circle"></i> ' + confirmation_status + '</span>';

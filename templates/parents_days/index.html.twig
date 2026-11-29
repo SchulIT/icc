@@ -162,8 +162,8 @@
                                     <div class="flex-fill align-self-center">
                                         {{ item.teacher|teacher }}
 
-                                        {% if item.room is not null %}
-                                            <span class="badge text-bg-primary">{{ item.room.name }}</span>
+                                        {% if item.roomName is not empty %}
+                                            <span class="badge text-bg-primary">{{ item.roomName }}</span>
                                         {% endif %}
 
                                         {% if item.isGradeTeacher %}

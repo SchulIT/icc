@@ -27,7 +27,7 @@ use App\Framework\Http\ValueResolver\JsonPayload;
 use App\Framework\Import\ImportException;
 use App\Framework\Import\Json\ImportResponse;
 use App\Framework\Json\Response\ErrorResponse;
-use Nelmio\ApiDocBundle\Annotation\Model;
+use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;

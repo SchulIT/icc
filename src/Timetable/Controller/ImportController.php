@@ -11,7 +11,7 @@ use App\Timetable\Import\Json\TimetableLessonsData;
 use App\Timetable\Import\Json\TimetableSupervisionsData;
 use App\Timetable\Import\TimetableLessonsImportStrategy;
 use App\Timetable\Import\TimetableSupervisionsImportStrategy;
-use Nelmio\ApiDocBundle\Annotation\Model;
+use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;

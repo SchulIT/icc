@@ -11,7 +11,7 @@ use App\LearningManagementSystem\Import\Json\LearningManagementSystemsData;
 use App\LearningManagementSystem\Import\Json\StudentLearningManagementSystemsData;
 use App\LearningManagementSystem\Import\LearningManagementSystemsImportStrategy;
 use App\LearningManagementSystem\Import\StudentLearningManagementSystemInformationImportStrategy;
-use Nelmio\ApiDocBundle\Annotation\Model;
+use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;

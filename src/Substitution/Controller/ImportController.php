@@ -15,7 +15,7 @@ use App\Substitution\Import\Json\AbsencesData;
 use App\Substitution\Import\Json\FreeLessonTimespansData;
 use App\Substitution\Import\Json\InfotextsData;
 use App\Substitution\Import\Json\SubstitutionsData;
-use Nelmio\ApiDocBundle\Annotation\Model;
+use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;

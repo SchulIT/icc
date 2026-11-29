@@ -50,10 +50,6 @@ readonly class ParentsDayTeacherRoomImporter {
                 $teacher = $teachers[$teacherAcronym] ?? null;
             }
 
-            if(!empty($roomName)) {
-                $room = $rooms[$roomName] ?? null;
-            }
-
             if($roomName === null || $teacher === null) {
                 $ignoredRooms[] = $roomName;
                 $ignoredTeachers[] = $teacherAcronym;

@@ -55,7 +55,7 @@ use App\Common\Sorting\StudyGroupStrategy;
 use App\Framework\Utils\ArrayUtils;
 use DateTime;
 use JMS\Serializer\SerializerInterface;
-use Nelmio\ApiDocBundle\Annotation\Model;
+use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Component\HttpFoundation\Request;

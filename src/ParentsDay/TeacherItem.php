@@ -20,7 +20,7 @@ class TeacherItem {
                                 private readonly array $comments = [ ],
                                 private readonly array $tuitions = [ ],
                                 private readonly ?string $userUuid = null,
-                                private readonly ?Room $room = null) {
+                                private readonly string|null $roomName = null) {
 
     }
 
@@ -62,7 +62,7 @@ class TeacherItem {
         return $this->userUuid;
     }
 
-    public function getRoom(): ?Room {
-        return $this->room;
+    public function getRoomName(): ?string {
+        return $this->roomName;
     }
 }

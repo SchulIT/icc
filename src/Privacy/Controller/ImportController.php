@@ -9,7 +9,7 @@ use App\Framework\Import\Json\ImportResponse;
 use App\Framework\Json\Response\ErrorResponse;
 use App\Privacy\Import\Json\PrivacyCategoriesData;
 use App\Privacy\Import\PrivacyCategoryImportStrategy;
-use Nelmio\ApiDocBundle\Annotation\Model;
+use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;

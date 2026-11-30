@@ -2,7 +2,7 @@ import { Modal } from 'bootstrap';
 import { jsPDF } from "jspdf";
 import { applyPlugin } from "jspdf-autotable";
 import axios from "axios";
-import crypto from "easy-web-crypto";
+import { decrypt, decryptMasterKey } from "easy-web-crypto";
 
 applyPlugin(jsPDF);
 
@@ -165,7 +165,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
                     }
 
                     if (grade.encrypted_grade !== null && grade.encrypted_grade !== '') {
-                        matrix[grade.student][grade.grade_category] = await crypto.decrypt(decryptedKey, JSON.parse(grade.encrypted_grade));
+                        matrix[grade.student][grade.grade_category] = await decrypt(decryptedKey, JSON.parse(grade.encrypted_grade));
                     } else {
                         matrix[grade.student][grade.grade_category] = ' ';
                     }
@@ -676,7 +676,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
             let ttl = parseInt(document.querySelector(this.getAttribute('data-key')).getAttribute('data-ttl'));
 
             try {
-                decryptedKey = await crypto.decryptMasterKey(password, encryptedKey);
+                decryptedKey = await decryptMasterKey(password, encryptedKey);
                 document.querySelector(this.getAttribute('data-passphrase')).value = '';
 
                 this.closest('.card-body').querySelector('.bs-callout').classList.remove('hide');

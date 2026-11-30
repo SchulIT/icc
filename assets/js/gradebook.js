@@ -1,4 +1,4 @@
-import crypto from "easy-web-crypto";
+import { encrypt, decrypt, genEncryptedMasterKey, decryptMasterKey } from "easy-web-crypto";
 import xlsx from "xlsx-populate";
 import axios from "axios";
 
@@ -43,7 +43,7 @@ async function exportXNM() {
                 continue;
             }
 
-            row += await crypto.decrypt(decryptedKey, JSON.parse(encrypted)) + separator;
+            row += await decrypt(decryptedKey, JSON.parse(encrypted)) + separator;
         }
         data += row.trim() + '\n';
     }
@@ -95,7 +95,7 @@ async function exportXlsx() {
                 continue;
             }
 
-            row.push(await crypto.decrypt(decryptedKey, JSON.parse(encrypted)));
+            row.push(await decrypt(decryptedKey, JSON.parse(encrypted)));
         }
 
         data.push(row);
@@ -178,7 +178,7 @@ async function decryptAll() {
                 preventWindowUnload();
                 let encryptedValue = '';
                 if (this.value !== '') {
-                    encryptedValue = JSON.stringify(await crypto.encrypt(decryptedKey, this.value));
+                    encryptedValue = JSON.stringify(await encrypt(decryptedKey, this.value));
                 }
 
                 input.value = encryptedValue;
@@ -188,7 +188,7 @@ async function decryptAll() {
                 continue;
             }
 
-            select.value = await crypto.decrypt(decryptedKey, JSON.parse(encryptedValue));
+            select.value = await decrypt(decryptedKey, JSON.parse(encryptedValue));
         } else {
             if(encryptedValue === null || encryptedValue === '') {
                 select.innerHTML = '<span class="badge text-bg-secondary">N/A</span>';
@@ -201,7 +201,7 @@ async function decryptAll() {
                 colorMapAttr = JSON.parse(input.getAttribute('data-colormap'));
             }
 
-            let decryptedValue = await crypto.decrypt(decryptedKey, JSON.parse(encryptedValue));
+            let decryptedValue = await decrypt(decryptedKey, JSON.parse(encryptedValue));
 
             select.innerHTML = decryptedValue;
 
@@ -284,7 +284,7 @@ document.addEventListener('DOMContentLoaded', function() {
             let encryptedKey = '';
             let password = document.querySelector(this.getAttribute('data-passphrase')).value;
             try {
-                encryptedKey = await crypto.genEncryptedMasterKey(password);
+                encryptedKey = await genEncryptedMasterKey(password);
             } catch (e) {
                 alert(e);
                 console.error(e);
@@ -303,7 +303,7 @@ document.addEventListener('DOMContentLoaded', function() {
             let ttl = parseInt(document.querySelector(this.getAttribute('data-key')).getAttribute('data-ttl'));
 
             try {
-                decryptedKey = await crypto.decryptMasterKey(password, encryptedKey);
+                decryptedKey = await decryptMasterKey(password, encryptedKey);
                 keyPassword = password;
                 this.closest('.card-body')?.querySelector('.bs-callout')?.classList.remove('hide');
                 this.closest('.input-group')?.remove();

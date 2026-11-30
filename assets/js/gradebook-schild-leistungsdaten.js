@@ -1,4 +1,4 @@
-import crypto from "easy-web-crypto";
+import { decrypt, decryptMasterKey } from "easy-web-crypto";
 import axios from "axios";
 import papa from "papaparse";
 import saveAs from 'file-saver';
@@ -29,7 +29,7 @@ button.addEventListener('click', async () => {
     }
 
     try {
-        decryptedKey = await crypto.decryptMasterKey(passwordInput.value, encryptedKey);
+        decryptedKey = await decryptMasterKey(passwordInput.value, encryptedKey);
     } catch(e) {
         alert('Passwort falsch');
         console.error(e);
@@ -145,7 +145,7 @@ button.addEventListener('click', async () => {
         }
 
         if(includeGradesInput.checked && data.grade !== null ) {
-            lines[i].Note = await crypto.decrypt(decryptedKey, JSON.parse(data.grade));
+            lines[i].Note = await decrypt(decryptedKey, JSON.parse(data.grade));
 
             if(data.grade_category !== null && conversionMaps.has(data.grade_category)) {
                 lines[i].Note = convert(lines[i].Note, conversionMaps.get(data.grade_category));

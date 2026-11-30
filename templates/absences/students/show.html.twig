@@ -91,6 +91,58 @@
                     </div>
                 </div>
 
+                {% if otherAbsences|length > 0 %}
+                    <div class="card">
+                        <div class="card-header">
+                            {{ 'absences.students.show.other'|trans }}
+
+                            <span class="badge text-bg-primary rounded-pill">{{ otherAbsences|length }}</span>
+                        </div>
+
+                        <div class="list-group list-group-flush">
+                            {% for otherAbsence in otherAbsences %}
+                                <a class="list-group-item list-group-item-action" href="{{ path('show_student_absence', { uuid: otherAbsence.uuid }) }}" target="_blank">
+                                    <span class="badge text-bg-primary">
+                                        {{ otherAbsence.type.name }}
+                                    </span>
+
+                                    {% if otherAbsence.type.mustApprove %}
+                                        {% if otherAbsence.approvedAt is null %}
+                                            <span class="badge text-bg-warning">
+                                                        {{ 'absences.students.approval.pending'|trans }}
+                                                    </span>
+                                        {% else %}
+                                            {% if otherAbsence.isApproved %}
+                                                <span class="badge text-bg-success">
+                                                            {{ 'absences.students.approval.approved'|trans }}
+                                                        </span>
+                                            {% else %}
+                                                <span class="badge text-bg-danger">
+                                                            {{ 'absences.students.approval.not_approved'|trans }}
+                                                        </span>
+                                            {% endif %}
+                                        {% endif %}
+                                    {% endif %}
+
+                                    {% set status = otherAbsencesExcuseStatus[otherAbsence.uuid.toString]|default(null) %}
+                                    {% if status is not null %}
+                                        {% if status.isCompletelyExcused %}
+                                            <span class="badge text-bg-success">{{ 'absences.students.excuse_status.excused'|trans }}</span>
+                                        {% else %}
+                                            <span class="badge text-bg-warning">{{ 'absences.students.excuse_status.not_excused'|trans }}</span>
+                                        {% endif %}
+                                    {% endif %}
+
+                                    <i class="fas fa-calendar"></i>
+                                    {{ otherAbsence.from.date.format('w')|weekday(true) }}, {{ otherAbsence.from.date|format_date }} ({{ 'label.exam_lessons'|trans({'%start%': otherAbsence.from.lesson, '%count%': 0}) }})
+                                    -
+                                    {{ otherAbsence.until.date.format('w')|weekday(true) }}, {{ otherAbsence.until.date|format_date }} ({{ 'label.exam_lessons'|trans({'%start%': otherAbsence.until.lesson, '%count%': 0}) }})
+                                </a>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+
                 {% if exams|length > 0 %}
                     <div class="card">
                         <div class="card-header pointer d-flex align-items-center" data-toggle="table-collapse" data-target="#affectedexams">

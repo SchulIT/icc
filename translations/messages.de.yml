@@ -2134,6 +2134,7 @@ absences:
             label: Abwesenheitsmeldung
             header: "Abwesenheitsmeldung von %student%"
             contact: Kontaktinformationen
+            other: Abwesenheitsmeldungen im gleichen Zeitraum
             bulk:
                 is_bulk: Diese Meldung ist Teil einer Massen-Abwesenheitsmeldung. Alle Änderungen, die hier vorgenommen werden, beziehen sich ausschließlich auf diese Meldung.
                 all: Alle Meldungen der Massen-Abwesenheitsmeldung anzeigen

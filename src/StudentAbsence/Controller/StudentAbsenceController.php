@@ -358,7 +358,6 @@ class StudentAbsenceController extends AbstractController {
             );
         }
 
-
         return $this->render('absences/students/index.html.twig', [
             'absences' => $absences,
             'sectionFilter' => $sectionFilterView,
@@ -424,6 +423,15 @@ class StudentAbsenceController extends AbstractController {
         $appointments = $appointmentRepository->findAllForStudentsAndTime([$absence->getStudent()], $absence->getFrom()->getDate(), $absence->getUntil()->getDate());
         $sorter->sort($appointments, AppointmentStrategy::class);
 
+        $otherAbsencesExcuseStatus = [ ];
+        $otherAbsences = $repository->findOtherAbsencesDuringSameTime($absence);
+
+        foreach($otherAbsences as $otherAbsence) {
+            $otherAbsencesExcuseStatus[$otherAbsence->getUuid()->toString()] = $excuseNoteStatusResolver->getStatus($otherAbsence);
+        }
+
+
+
         return $this->render('absences/students/show.html.twig', [
             'absence' => $absence,
             'token_id' => self::CSRF_TOKEN_ID,
@@ -432,7 +440,9 @@ class StudentAbsenceController extends AbstractController {
             'appointments' => $appointments,
             'excuseStatus' => $excuseNoteStatusResolver->getStatus($absence),
             'associatedExcuseNotes' => $excuseNoteManager->getAssociatedExcuseNotes($absence),
-            'section' => $sectionResolver->getSectionForDate($absence->getFrom()->getDate())
+            'section' => $sectionResolver->getSectionForDate($absence->getFrom()->getDate()),
+            'otherAbsences' => $otherAbsences,
+            'otherAbsencesExcuseStatus' => $otherAbsencesExcuseStatus
         ]);
     }
 

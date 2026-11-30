@@ -23,6 +23,12 @@ interface StudentAbsenceRepositoryInterface {
     public function findByStudents(array $students, ?StudentAbsenceType $type = null, ?DateTime $date = null, ?int $lesson = null): array;
 
     /**
+     * @param StudentAbsence $absence
+     * @return StudentAbsence[]
+     */
+    public function findOtherAbsencesDuringSameTime(StudentAbsence $absence): array;
+
+    /**
      * @param string $uuid
      * @return StudentAbsence[]
      */

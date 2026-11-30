@@ -2,16 +2,16 @@
 
 namespace App\StudentAbsence\Repository;
 
-use App\Framework\Repository\AbstractRepository;
 use App\Common\Entity\Grade;
 use App\Common\Entity\Section;
-use App\StudentAbsence\Repository\StudentAbsenceRepositoryInterface;
-use App\StudentAbsence\Entity\StudentAbsence;
 use App\Common\Entity\Student;
+use App\Framework\Repository\AbstractRepository;
+use App\StudentAbsence\Entity\StudentAbsence;
 use App\StudentAbsence\Entity\StudentAbsenceType;
 use DateTime;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\ORM\Tools\Pagination\Paginator;
+use SortDirection;
 
 class StudentAbsenceRepository extends AbstractRepository implements StudentAbsenceRepositoryInterface {
 
@@ -243,5 +243,20 @@ class StudentAbsenceRepository extends AbstractRepository implements StudentAbse
             ->setParameter('uuid', $uuid)
             ->getQuery()
             ->getResult();
+    }
+
+    public function findOtherAbsencesDuringSameTime(StudentAbsence $absence): array {
+        $qb = $this->em->createQueryBuilder()
+            ->select('sn', 's')
+            ->from(StudentAbsence::class, 'sn')
+            ->leftJoin('sn.student', 's')
+            ->orderBy('sn.from.date', SortDirection::Descending)
+            ->andWhere('sn.id != :id')
+            ->andWhere('sn.student = :student')
+            ->setParameter('id', $absence->getId())
+            ->setParameter('student', $absence->getStudent()->getId());
+
+        $this->applyStartEndDateIfGive($qb, $absence->getFrom()->getDate(), $absence->getUntil()->getDate());
+        return $qb->getQuery()->getResult();
     }
 }

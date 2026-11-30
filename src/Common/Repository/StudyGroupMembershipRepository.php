@@ -3,6 +3,7 @@
 namespace App\Common\Repository;
 
 use App\Common\Entity\Section;
+use App\Common\Entity\Student;
 use App\Framework\Repository\AbstractTransactionalRepository;
 use App\Common\Entity\StudyGroup;
 use App\Common\Entity\StudyGroupMembership;
@@ -41,5 +42,18 @@ class StudyGroupMembershipRepository extends AbstractTransactionalRepository imp
             ->setParameter('section', $section->getId());
 
         $qb->getQuery()->execute();
+    }
+
+    public function findForStudentAndStudyGroup(Student $student, StudyGroup $studyGroup): ?StudyGroupMembership {
+        return $this->em->createQueryBuilder()
+            ->select('m')
+            ->from(StudyGroupMembership::class, 'm')
+            ->where('m.student = :student')
+            ->andWhere('m.studyGroup = :studyGroup')
+            ->setParameter('student', $student)
+            ->setParameter('studyGroup', $studyGroup->getId())
+            ->setMaxResults(1)
+            ->getQuery()
+            ->getOneOrNullResult();
     }
 }

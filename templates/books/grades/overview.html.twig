@@ -55,6 +55,11 @@
                         {% include "books/grades/_tuitionview.html.twig" %}
                     {% endif %}
                 {% endif %}
+
+                <div class="bs-callout bs-callout-info">
+                    <h5>{{ 'info.label'|trans }}</h5>
+                    <p>{{ 'book.grades.missing_memberships'|trans({'%count%': attendanceThreshold}) }}</p>
+                </div>
             </div>
 
             <div class="col-md-3 sticky-sidebar">

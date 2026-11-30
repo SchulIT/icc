@@ -20,6 +20,7 @@ use Doctrine\ORM\QueryBuilder;
 use Doctrine\ORM\Tools\Pagination\Paginator;
 
 class StudentRepository extends AbstractTransactionalRepository implements StudentRepositoryInterface {
+    public const int ATTENDANCE_THRESHOLD = 10; // only consider students with attendance count > X
 
     private function getDefaultQueryBuilder(bool $simple = false): QueryBuilder {
         if($simple === true) {
@@ -323,7 +324,9 @@ class StudentRepository extends AbstractTransactionalRepository implements Stude
                 ->leftJoin('attendanceInner.student', 'sAttendance')
                 ->leftJoin('attendanceInner.entry', 'entryInner')
                 ->leftJoin('entryInner.tuition', 'tuitionInner')
-                ->where('tuitionInner.id = :tuition');
+                ->where('tuitionInner.id = :tuition')
+                ->groupBy('sAttendance.id')
+                ->having('COUNT(1) > :attendanceThreshold');
 
             $qb->where(
                 $qb->expr()->orX(
@@ -331,7 +334,8 @@ class StudentRepository extends AbstractTransactionalRepository implements Stude
                     $qb->expr()->in('s.id', $attendanceStudents->getDQL())
                 )
             )
-                ->setParameter('tuition', $tuition->getId());
+                ->setParameter('tuition', $tuition->getId())
+                ->setParameter('attendanceThreshold', self::ATTENDANCE_THRESHOLD);
         }
 
         if(count($excludedStatuses) > 0) {

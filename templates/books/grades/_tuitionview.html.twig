@@ -29,6 +29,7 @@
                     {% if not isStudentsView %}
                         <col>
                     {% endif %}
+                    <col class="column-sm">
                     {% for category in overview.categories %}
                         {% if category.category.uuid.toString not in hiddenCategories %}
                             <col class="{% if isGradeView or isStudentsView %}column-sm{% else %}column-md{% endif %}">
@@ -40,6 +41,7 @@
                 <tr>
                     <th>{{ 'label.lastname'|trans }}</th>
                     <th>{{ 'label.firstname'|trans }}</th>
+                    <th>{{ 'label.type'|trans }}</th>
                     {% for category in overview.categories %}
                         {% if category.category.uuid.toString not in hiddenCategories %}
                             <th class="{% if isGradeView or isStudentsView %}rotate-90{% else %}text-center{% endif %}">
@@ -63,6 +65,11 @@
                         </td>
                         <td class="align-middle" data-xlsx="raw">
                             {{ row.tuitionOrStudent.firstname }}
+                        </td>
+                        <td class="align-middle" data-xlsx="raw">
+                            {% if row.studyGroupMembership is not null %}
+                                {{ row.studyGroupMembership.type }}
+                            {% endif %}
                         </td>
                         {% for category in overview.categories %}
                             {% if category.category.uuid.toString not in hiddenCategories %}

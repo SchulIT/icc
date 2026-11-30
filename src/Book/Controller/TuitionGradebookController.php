@@ -13,6 +13,7 @@ use App\Common\Entity\Section;
 use App\Common\Entity\Student;
 use App\Common\Entity\Tuition;
 use App\Common\Entity\User;
+use App\Common\Repository\StudentRepository;
 use App\Common\Repository\TuitionRepositoryInterface;
 use App\Common\Sorting\StudentStrategy;
 use App\Common\View\Filter\GradeFilter;
@@ -142,7 +143,8 @@ class TuitionGradebookController extends AbstractController {
             'page' => $page,
             'pages' => $pages,
             'dueDate' => $gradebookSettings->getDueDateForGrades(),
-            'isReadonly' => $gradebookSettings->getDueDateForGrades() !== null && $dateHelper->getNow() > $gradebookSettings->getDueDateForGrades()
+            'isReadonly' => $gradebookSettings->getDueDateForGrades() !== null && $dateHelper->getNow() > $gradebookSettings->getDueDateForGrades(),
+            'attendanceThreshold' => StudentRepository::ATTENDANCE_THRESHOLD
         ]);
     }
 

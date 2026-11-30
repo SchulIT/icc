@@ -8,6 +8,7 @@
                data-worksheet="{% if gradeFilter.currentGrade is not null %}{{ gradeFilter.currentGrade.name }}{% elseif tuitionFilter.currentTuition is not null %}{{ tuitionFilter.currentTuition.name }}{% elseif studentFilter.currentStudent is not null %}{{ studentFilter.currentStudent|student }}{% endif %}">
             <colgroup>
                 <col>
+                <col class="column-sm">
                 {% for category in overview.categories %}
                     {% if category.category.uuid.toString not in hiddenCategories %}
                         <col class="{% if isGradeView or isStudentsView %}column-sm{% else %}column-md{% endif %}">
@@ -18,6 +19,7 @@
             <thead>
             <tr>
                 <th>{{ 'label.tuition'|trans }}</th>
+                <th>{{ 'label.type'|trans }}</th>
                 {% for category in overview.categories %}
                     {% if category.category.uuid.toString not in hiddenCategories %}
                         <th class="{% if isGradeView or isStudentsView %}rotate-90{% else %}text-center{% endif %}">
@@ -38,6 +40,11 @@
                 <tr>
                     <td class="align-middle" data-xlsx="raw">
                         {{ row.tuitionOrStudent.name }}
+                    </td>
+                    <td class="align-middle" data-xlsx="raw">
+                        {% if row.studyGroupMembership is not null %}
+                            {{ row.studyGroupMembership.type }}
+                        {% endif %}
                     </td>
                     {% for category in overview.categories %}
                         {% if category.category.uuid.toString not in hiddenCategories %}

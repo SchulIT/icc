@@ -11,6 +11,7 @@ use App\Common\Entity\GradeMembership;
 use App\Common\Entity\Section;
 use App\Common\Entity\Student;
 use App\Common\Entity\Tuition;
+use App\Common\Repository\StudyGroupMembershipRepositoryInterface;
 use App\Common\Repository\TuitionRepositoryInterface;
 use App\Common\Sorting\StudentStrategy;
 use App\Common\Sorting\TuitionGradeCategoryStrategy;
@@ -20,7 +21,7 @@ use App\Framework\Utils\ArrayUtils;
 
 class GradeOverviewHelper {
 
-    public function __construct(private readonly TuitionGradeRepositoryInterface $tuitionGradeRepository, private readonly TuitionRepositoryInterface $tuitionRepository, private readonly StudentsResolver $studentsResolver, private readonly Sorter $sorter) { }
+    public function __construct(private readonly TuitionGradeRepositoryInterface $tuitionGradeRepository, private readonly TuitionRepositoryInterface $tuitionRepository, private readonly StudentsResolver $studentsResolver, private readonly Sorter $sorter, private readonly StudyGroupMembershipRepositoryInterface $studyGroupMembershipRepository) { }
 
     public function computeOverviewForStudent(Student $student, Section $section): GradeOverview {
         $tuitions = $this->tuitionRepository->findAllByStudents([$student], $section);
@@ -55,7 +56,8 @@ class GradeOverviewHelper {
                 $data[sprintf('%s_%s', $tuition->getUuid()->toString(), $category->getUuid()->toString())] = $grades[$key] ?? null;
             }
 
-            $rows[] = new GradeRow($tuition, $data);
+            $membership = $this->studyGroupMembershipRepository->findForStudentAndStudyGroup($student, $tuition->getStudyGroup());
+            $rows[] = new GradeRow($tuition, $membership, $data);
         }
 
         return new GradeOverview($student, $categories, $rows);
@@ -86,13 +88,17 @@ class GradeOverviewHelper {
                 $data[sprintf('%s_%s', $tuition->getUuid()->toString(), $category->getUuid()->toString())] = $grades[$key] ?? null;
             }
 
-            $rows[] = new GradeRow($student, $data);
+            $membership = $this->studyGroupMembershipRepository->findForStudentAndStudyGroup($student, $tuition->getStudyGroup());
+            $rows[] = new GradeRow($student, $membership, $data);
         }
 
         $this->sorter->sort($categories, TuitionGradeCategoryStrategy::class);
         $categories = array_map(fn(TuitionGradeCategory $category) => new Category($tuition, $category), $categories);
 
-        return new GradeOverview($tuition, $categories, $rows);
+        $withMembership = array_filter($rows, fn(GradeRow $row) => $row->getStudyGroupMembership() !== null);
+        $withoutMembership = array_filter($rows, fn(GradeRow $row) => $row->getStudyGroupMembership() === null);
+
+        return new GradeOverview($tuition, $categories, array_merge($withMembership, $withoutMembership));
     }
 
     public function computeForGrade(Grade $grade, Section $section): GradeOverview {
@@ -135,7 +141,7 @@ class GradeOverviewHelper {
                 }
             }
 
-            $rows[] = new GradeRow($student, $data);
+            $rows[] = new GradeRow($student, null, $data);
         }
 
         return new GradeOverview($grade, $categories, $rows);

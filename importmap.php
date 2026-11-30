@@ -139,6 +139,7 @@ return [
     'es-toolkit/compat' => ['version' => '1.52.0'],
     'escape-string-regexp' => ['version' => '5.0.0'],
     'export-book' => ['path' => './assets/js/export-book.js', 'entrypoint' => true],
+    'export-student-absences' => ['path' => './assets/js/export-student-absences.js', 'entrypoint' => true],
     'extend' => ['version' => '3.0.2'],
     'fast-png' => ['version' => '6.4.0'],
     'fflate' => ['version' => '0.8.2'],

@@ -1,6 +1,7 @@
 twig:
     paths:
         '%kernel.project_dir%/templates': ~
+        '%kernel.project_dir%/assets/styles': styles
     debug: '%kernel.debug%'
     strict_variables: '%kernel.debug%'
 

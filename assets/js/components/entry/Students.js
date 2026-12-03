@@ -202,7 +202,7 @@ export default {
       this.setType(attendanceOrAttendances, 2);
     },
     zeroAbsentLesson(attendanceOrAttendances, value) {
-      let $this = $this;
+      let $this = this;
       this.apply(attendanceOrAttendances, function(attendance) {
         attendance.zero_absent_lesson = value;
       })

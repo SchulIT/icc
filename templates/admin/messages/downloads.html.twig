@@ -199,6 +199,8 @@
             <h4 class="card-title">{{ 'messages.downloads.dropzone.label'|trans }}</h4>
             <p>{{ 'messages.downloads.dropzone.help'|trans }}</p>
 
+            <p>{{ 'messages.downloads.dropzone.help_lupo'|trans }}</p>
+
             <div id="dropzone" class="dropzone" data-area="dropzone" data-success="#dropzone-success" data-upload-folders="true" data-preview="#dropzone-preview" data-preview-container="#dropzone" data-csrf-token-name="{{ csrf_token_name }}" data-csrf-token="{{ csrf_token(csrf_token_id) }}" data-url="{{ path('upload_message_downloads', { uuid: message.uuid }) }}" style="min-height: 150px;">
                 <div id="dropzone-files"></div>
             </div>

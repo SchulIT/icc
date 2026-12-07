@@ -2,6 +2,7 @@
 
 namespace App\Message\Controller;
 
+use App\Common\Repository\StudentRepositoryInterface;
 use App\Framework\Controller\AbstractController;
 use App\Framework\Repository\PaginationQuery;
 use App\Message\Entity\Message;
@@ -388,7 +389,7 @@ class MessageAdminController extends AbstractController {
     }
 
     #[Route(path: '/{uuid}/downloads/upload', name: 'upload_message_downloads')]
-    public function uploadDownloads(#[MapEntity(mapping: ['uuid' => 'uuid'])] Message $message, Request $request, MessageFilesystem $filesystem, UserRepositoryInterface $userRepository): Response {
+    public function uploadDownloads(#[MapEntity(mapping: ['uuid' => 'uuid'])] Message $message, Request $request, MessageFilesystem $filesystem, UserRepositoryInterface $userRepository, StudentRepositoryInterface $studentRepository): Response {
         $this->denyAccessUnlessGranted(MessageVoter::Edit, $message);
 
         if($this->isCsrfTokenValid(self::CsrfTokenId, $request->request->get(self::CsrfTokenName)) !== true) {
@@ -400,6 +401,39 @@ class MessageAdminController extends AbstractController {
         }
 
         $fullPath = $request->request->get('path');
+        $file = $request->files->get('file');
+
+
+        if($file instanceof UploadedFile && preg_match('/Laufbahnplanung_(.*)_(.*)\.lp/i', $file->getClientOriginalName(), $matches)) { // LuPO Hack :-)
+            $studentExternalId = $matches[2];
+            $student = $studentRepository->findOneByExternalId($studentExternalId);
+
+            if($student === null) {
+                return new JsonResponse([
+                    'error' => 'Student not found.'
+                ],
+                Response::HTTP_BAD_REQUEST);
+            }
+
+            $users = $userRepository->findAllStudentsByStudents([ $student ]);
+
+            if(count($users) === 0) {
+                return new JsonResponse([
+                    'error' => 'User not found.'
+                ],
+                    Response::HTTP_BAD_REQUEST);
+            }
+
+            foreach($users as $user) {
+                $filesystem->uploadUserDownload($message, $user, $file);
+            }
+
+            return new JsonResponse(
+                [
+                    'success' => true
+                ]
+            );
+        }
 
         if($fullPath === null) {
             return new JsonResponse(

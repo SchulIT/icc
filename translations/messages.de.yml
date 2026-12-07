@@ -751,6 +751,7 @@ messages:
         dropzone:
             label: Hochladen
             help: Hier Ordner mit den Dateien der jeweiligen Nutzer per Drag & Drop ablegen. Der Ordnername muss mit dem Benutzernamen übereinstimmen.
+            help_lupo: Hier können auch mehrere LuPO-Dateien mit der Endung .lp per Drag & Drop abgelegt werden. Diese sollten vom SVWS-Server nach dem Muster Laufbahnplanung_Stufe_Abijahr_Name_ID.lp exportiert werden. Das ICC erkennt diese Dateien automatisch und ordnet sie den entsprecheden Schülerinnen und Schülern zu.
             success: Alle Dateien wurden hochgeladen. Bitte Seite neuladen.
         remove:
             label: Persönlichen Download löschen

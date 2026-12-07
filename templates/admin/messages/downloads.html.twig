@@ -4,6 +4,12 @@
     {{ importmap(['app', 'message-downloads']) }}
 {% endblock %}
 
+{% block css %}
+    {{ parent() }}
+
+    <link rel="stylesheet" href="{{ preload(asset('vendor/dropzone/dist/dropzone.css'), { as: 'style' }) }}" type="text/css">
+{% endblock %}
+
 {% block title %}{{ 'messages.downloads.label'|trans }}{% endblock %}
 
 {% block breadcrumb %}

@@ -132,6 +132,7 @@ return [
     'devlop' => ['version' => '1.1.0'],
     'display' => ['path' => './assets/js/display.js', 'entrypoint' => true],
     'dropzone' => ['version' => '6.3.5'],
+    'dropzone/dist/dropzone.css' => ['version' => '6.3.5', 'type' => 'css'],
     'easy-web-crypto' => ['version' => '2.0.0'],
     'editor' => ['path' => './assets/js/editor.js', 'entrypoint' => true],
     'entry' => ['path' => './assets/js/entry.js', 'entrypoint' => true],

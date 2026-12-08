@@ -1,0 +1,35 @@
+{% extends "admin/_form.html.twig" %}
+
+{% block title %}{{ 'admin.exams.print_templates.remove.label'|trans }}{% endblock %}
+
+{% block breadcrumb %}
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ path('dashboard') }}">{{ 'dashboard.label'|trans }}</a></li>
+        <li class="breadcrumb-item"><a href="{{ path('admin') }}">{{ 'admin.label'|trans }}</a></li>
+        <li class="breadcrumb-item"><a href="{{ path('admin_print_templates') }}">{{ 'admin.exams.print_templates.label'|trans }}</a></li>
+        <li class="breadcrumb-item active">{{ template.name }}</li>
+        <li class="breadcrumb-item active">{{ block('title') }}</li>
+    </ol>
+{% endblock %}
+
+{% block importmap %}
+    {{ importmap(['app', 'editor', 'collection']) }}
+{% endblock %}
+
+{% block inner %}
+    {{ form_start(form) }}
+
+    {{ form_widget(form) }}
+
+    <div class="buttons">
+        <button type="submit" class="btn btn-danger btn-sm">
+            <i class="fa fa-trash"></i> {{ 'actions.remove'|trans }}
+        </button>
+
+        <a href="{{ path('admin_print_templates') }}" class="btn btn-secondary btn-sm">
+            <i class="fa fa-arrow-left"></i> {{ 'actions.back'|trans }}
+        </a>
+    </div>
+
+    {{ form_end(form) }}
+{% endblock %}

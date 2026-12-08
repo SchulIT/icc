@@ -364,6 +364,10 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     document.querySelectorAll('form').forEach(form => {
+        if(form.target === '_blank') {
+            return;
+        }
+
         form.addEventListener('submit', event => {
             let button = event.submitter;
 

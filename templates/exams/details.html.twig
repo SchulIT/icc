@@ -11,6 +11,38 @@
 {% endblock %}
 
 {% block content %}
+    {% if templates|length > 0 %}
+        <div class="card d-print-none">
+            <div class="card-body">
+                <form action="{{ path('print_exam', { uuid: exam.uuid }) }}" method="get" class="row row-cols-lg-auto g-1 align-items-center" target="_blank">
+                    <div class="col">
+                        <select name="template" class="form-select form-select-sm" required>
+                            <option>{{ 'exams.print.choose_template'|trans }}</option>
+                            {% for template in templates %}
+                                <option value="{{ template.uuid }}">{{ template.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="col">
+                        <select name="tuition" class="form-select form-select-sm" required>
+                            <option>{{ 'exams.print.choose_tuition'|trans }}</option>
+                            {% for tuition in exam.tuitions %}
+                                <option value="{{ tuition.uuid }}" {% if exam.tuitions|length == 1 %}selected{% endif %}>{{ tuition.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="col">
+                        <button type="submit" class="btn btn-outline-primary btn-sm">
+                            <i class="fas fa-print"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    {% endif %}
+
     {% include "_includes/exam.html.twig" with { exam: exam, hideDetails: true, showDate: true, header: 'plans.exam.label', related: relatedExams } %}
 
     {% if is_granted('details', exam) %}

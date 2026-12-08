@@ -115,6 +115,11 @@ class AdminDataMenuBuilder extends AbstractMenuBuilder {
                 'route' => 'admin_exams'
             ])
                 ->setExtra('icon', 'fas fa-pen');
+
+            $root->addChild('admin.exams.print_templates.label', [
+                'route' => 'admin_print_templates'
+            ])
+                ->setExtra('icon', 'fas fa-print');
         }
 
         if($this->authorizationChecker->isGranted('ROLE_ADMIN')) {

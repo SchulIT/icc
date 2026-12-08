@@ -1,0 +1,32 @@
+@media screen {
+    body {
+        margin: 20px;
+    }
+}
+
+@media print {
+    body {
+        font-size: 70%;
+    }
+}
+
+@page {
+    margin: 1cm;
+
+    @top-left {
+        content: " "
+    }
+    @top-right {
+        content: " "
+    }
+    @bottom-left {
+        content: " "
+    }
+    @bottom-right {
+        content: " "
+    }
+}
+
+.avoid-page-break {
+    page-break-inside: avoid;
+}

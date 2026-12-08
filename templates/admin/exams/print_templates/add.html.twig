@@ -1,0 +1,62 @@
+{% extends "admin/_form.html.twig" %}
+
+{% block title %}{{ 'admin.exams.print_templates.add.label'|trans }}{% endblock %}
+
+{% block breadcrumb %}
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ path('dashboard') }}">{{ 'dashboard.label'|trans }}</a></li>
+        <li class="breadcrumb-item"><a href="{{ path('admin') }}">{{ 'admin.label'|trans }}</a></li>
+        <li class="breadcrumb-item"><a href="{{ path('admin_print_templates') }}">{{ 'admin.exams.print_templates.label'|trans }}</a></li>
+        <li class="breadcrumb-item">{{ block('title') }}</li>
+    </ol>
+{% endblock %}
+
+{% block importmap %}
+    {{ importmap(['app', 'editor', 'collection']) }}
+{% endblock %}
+
+{% block inner %}
+    {{ form_start(form) }}
+
+    <div class="card">
+        <div class="card-header">{{ 'label.general'|trans }}</div>
+        <div class="card-body">
+            {{ form_row(form.name) }}
+            {{ form_row(form.information) }}
+            {{ form_row(form.orientation) }}
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">{{ 'admin.exams.print_templates.columns.label'|trans }}</div>
+        <div class="card-body">
+            <div class="columns" data-collection="columns" data-prototype="{{ form_widget(form.columns.vars.prototype)|e('html_attr') }}" data-id="{{ form.columns.vars.id }}">
+                {% for column in form.columns %}
+                    {{ form_widget(column) }}
+                {% endfor %}
+            </div>
+
+            {{ form_errors(form.columns) }}
+            {% do form.columns.setRendered %}
+        </div>
+        <div class="card-footer">
+            <button class="btn btn-outline-primary btn-sm btn-add" type="button" data-collection="columns">
+                <i class="fa fa-plus"></i> {{ 'actions.add'|trans }}
+            </button>
+        </div>
+    </div>
+
+    {{ form_widget(form) }}
+
+    <div class="buttons">
+        <button type="submit" class="btn btn-primary btn-sm">
+            <i class="fa fa-plus"></i> {{ 'actions.add'|trans }}
+        </button>
+
+        <a href="{{ path('admin_print_templates') }}" class="btn btn-secondary btn-sm">
+            <i class="fa fa-arrow-left"></i> {{ 'actions.back'|trans }}
+        </a>
+    </div>
+
+    {{ form_end(form) }}
+{% endblock %}

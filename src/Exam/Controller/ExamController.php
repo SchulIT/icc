@@ -2,54 +2,58 @@
 
 namespace App\Exam\Controller;
 
-use App\Framework\Controller\AbstractControllerWithMessages;
-use App\Dashboard\Absence\AbsenceResolver;
-use App\Dashboard\Absence\ExamStudentsResolver;
-use App\Dashboard\AbsentStudent;
-use App\Exam\Entity\Exam;
-use App\Exam\Entity\ExamStudent;
 use App\Common\Entity\IcsAccessToken;
 use App\Common\Entity\IcsAccessTokenType;
-use App\Message\Entity\MessageScope;
 use App\Common\Entity\Section;
 use App\Common\Entity\Student;
 use App\Common\Entity\StudentInformation;
 use App\Common\Entity\StudentInformationType;
+use App\Common\Entity\Tuition;
 use App\Common\Entity\User;
-use App\Exam\Export\ExamIcsExporter;
-use App\Form\IcsAccessTokenType as DeviceTokenTypeForm;
-use App\Exam\Grouping\ExamDateStrategy;
-use App\Exam\Grouping\ExamStudentTuitionStrategy;
-use App\Exam\Grouping\ExamWeekStrategy;
-use App\Framework\Grouping\Grouper;
-use App\Message\DismissedMessagesHelper;
-use App\Exam\Repository\ExamRepositoryInterface;
-use App\Framework\Import\Repository\ImportDateTypeRepositoryInterface;
-use App\Message\Repository\MessageRepositoryInterface;
 use App\Common\Repository\StudentInformationRepositoryInterface;
+use App\Common\Repository\TuitionRepositoryInterface;
 use App\Common\Security\IcsAccessToken\IcsAccessTokenManager;
-use App\Common\Voter\StudentInformationVoter;
-use App\Exam\Voter\ExamVoter;
-use App\StudentAbsence\Voter\StudentAbsenceVoter;
-use App\Exam\Settings\ExamSettings;
-use App\Exam\Sorting\ExamDateLessonStrategy as ExamDateSortingStrategy;
-use App\Exam\Sorting\ExamStudentStrategy;
-use App\Exam\Sorting\ExamStudentTuitionGroupStrategy;
-use App\Exam\Sorting\ExamWeekGroupStrategy;
-use App\Framework\Sorting\Sorter;
-use App\Common\Sorting\StudentStrategy;
-use App\Framework\Utils\ArrayUtils;
-use App\Framework\Utils\EnumArrayUtils;
 use App\Common\View\Filter\GradeFilter;
 use App\Common\View\Filter\SectionFilter;
 use App\Common\View\Filter\StudentFilter;
 use App\Common\View\Filter\StudyGroupFilter;
 use App\Common\View\Filter\TeacherFilter;
+use App\Common\Voter\StudentInformationVoter;
+use App\Dashboard\Absence\AbsenceResolver;
+use App\Dashboard\Absence\ExamStudentsResolver;
+use App\Dashboard\AbsentStudent;
+use App\Exam\Entity\Exam;
+use App\Exam\Entity\ExamPrintTemplate;
+use App\Exam\Entity\ExamStudent;
+use App\Exam\Export\ExamIcsExporter;
+use App\Exam\Grouping\ExamStudentTuitionStrategy;
+use App\Exam\Grouping\ExamWeekStrategy;
+use App\Exam\Repository\ExamPrintTemplateRepositoryInterface;
+use App\Exam\Repository\ExamRepositoryInterface;
+use App\Exam\Settings\ExamSettings;
+use App\Exam\Sorting\ExamDateLessonStrategy as ExamDateSortingStrategy;
+use App\Exam\Sorting\ExamStudentStrategy;
+use App\Exam\Sorting\ExamStudentTuitionGroupStrategy;
+use App\Exam\Sorting\ExamWeekGroupStrategy;
+use App\Exam\Voter\ExamVoter;
+use App\Form\IcsAccessTokenType as DeviceTokenTypeForm;
+use App\Framework\Controller\AbstractControllerWithMessages;
+use App\Framework\Grouping\Grouper;
+use App\Framework\Import\Repository\ImportDateTypeRepositoryInterface;
+use App\Framework\Sorting\Sorter;
+use App\Framework\Utils\ArrayUtils;
+use App\Framework\Utils\EnumArrayUtils;
+use App\Message\DismissedMessagesHelper;
+use App\Message\Entity\MessageScope;
+use App\Message\Repository\MessageRepositoryInterface;
+use App\StudentAbsence\Voter\StudentAbsenceVoter;
 use SchulIT\CommonBundle\Helper\DateHelper;
 use SchulIT\CommonBundle\Utils\RefererHelper;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Attribute\Route;
 
 
@@ -197,7 +201,7 @@ class ExamController extends AbstractControllerWithMessages {
     }
 
     #[Route(path: '/{uuid}', name: 'show_exam', requirements: ['id' => '\d+'])]
-    public function show(#[MapEntity(mapping: ['uuid' => 'uuid'])] Exam $exam, AbsenceResolver $absenceResolver, ExamRepositoryInterface $repository, StudentInformationRepositoryInterface $studentInformationRepository): Response {
+    public function show(#[MapEntity(mapping: ['uuid' => 'uuid'])] Exam $exam, AbsenceResolver $absenceResolver, ExamRepositoryInterface $repository, StudentInformationRepositoryInterface $studentInformationRepository, ExamPrintTemplateRepositoryInterface $examPrintTemplateRepository): Response {
         $this->denyAccessUnlessGranted(ExamVoter::Show, $exam);
 
         /** @var Student[] $students */
@@ -248,7 +252,74 @@ class ExamController extends AbstractControllerWithMessages {
             'absentStudents' => $absentStudents,
             'studentInformation' => $studentInformation,
             'relatedExams' => ArrayUtils::unique($relatedExams),
-            'last_import' => $this->importDateTypeRepository->findOneByEntityClass(Exam::class)
+            'last_import' => $this->importDateTypeRepository->findOneByEntityClass(Exam::class),
+            'templates' => $examPrintTemplateRepository->findAll()
+        ]);
+    }
+
+    #[Route(path: '/{uuid}/print', name: 'print_exam')]
+    public function print(
+        #[MapEntity(mapping: ['uuid' => 'uuid'])] Exam $exam,
+        #[MapQueryParameter(name: 'tuition')] string $tuitionUuid,
+        #[MapQueryParameter(name: 'template')] string $templateUuid,
+        AbsenceResolver $absenceResolver,
+        ExamRepositoryInterface $repository,
+        StudentInformationRepositoryInterface $studentInformationRepository,
+        ExamPrintTemplateRepositoryInterface $examPrintTemplateRepository,
+        TuitionRepositoryInterface $tuitionRepository
+    ): Response {
+        $this->denyAccessUnlessGranted(ExamVoter::Show, $exam);
+
+        $tuition = $tuitionRepository->findOneByUuid($tuitionUuid);
+        if($tuition === null) {
+            throw new NotFoundHttpException('Tuition was not found.');
+        }
+
+        $template = $examPrintTemplateRepository->findOneByUuid($templateUuid);
+        if($template === null) {
+            throw new NotFoundHttpException('Template was not found.');
+        }
+
+
+
+        /** @var Student[] $students */
+        $students = $exam
+            ->getStudents()
+            ->filter(fn(ExamStudent $es) => $es->getTuition() === $tuition)
+            ->map(fn(ExamStudent $es) => $es->getStudent())->toArray();
+
+        $absentStudents = [ ];
+        if($this->isGranted(StudentAbsenceVoter::CanViewAny)) {
+            $absentStudents = ArrayUtils::createArrayWithKeys(
+                $absenceResolver->resolve(
+                    $exam->getDate(),
+                    $exam->getLessonStart(),
+                    $students,
+                    [
+                        ExamStudentsResolver::class
+                    ]
+                ),
+                fn(AbsentStudent $student) => $student->getStudent()->getUuid()->toString()
+            );
+        }
+
+        $studentInformation = [ ];
+        $studentInformation = ArrayUtils::createArrayWithKeys(
+            array_filter(
+                $studentInformationRepository->findByStudents($students, StudentInformationType::Exams, $exam->getDate(), $exam->getDate()),
+                fn(StudentInformation $information) => $this->isGranted(StudentInformationVoter::Show, $information)
+            ),
+            fn(StudentInformation $information) => $information->getStudent()->getUuid()->toString(),
+            true
+        );
+
+        return $this->renderWithMessages('exams/print.html.twig', [
+            'exam' => $exam,
+            'template' => $template,
+            'tuition' => $tuition,
+            'students' => $students,
+            'absentStudents' => $absentStudents,
+            'studentInformation' => $studentInformation
         ]);
     }
 }

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+        {{ 'plans.exam.label'|trans }}
+    </title>
+
+    <link rel="stylesheet" href="{{ preload(asset('vendor/bootstrap/dist/css/bootstrap.min.css')) }}" type="text/css">
+    <link rel="stylesheet" href="{{ preload(asset('styles/exam.css')) }}" type="text/css">
+
+    {% if template.orientation.value === 'landscape' %}
+        <style>
+            @page {
+                size:landscape;
+            }
+        </style>
+    {% endif %}
+
+    {% block head %}{% endblock %}
+</head>
+
+<body>
+    <div class="clearfix">
+        <strong>
+            {{ 'plans.exam.label'|trans }}
+
+            {{ tuition.name -}}
+            /
+            {%- for grade in tuition.studyGroup.grades -%}
+                {{ grade.name }}{% if not loop.last %}/{% endif %}
+            {%- endfor -%}
+            /
+            {%- for teacher in tuition.teachers -%}
+                {{ teacher.acronym }}{% if not loop.last %}/{% endif %}
+            {%- endfor %}
+        </strong>
+
+        (
+        {{- exam.date.format('w')|weekday(true) }}, {{ exam.date|date('date.format_short'|trans) }}
+        {{ 'label.substitution_lessons'|trans({'%start%': exam.lessonStart, '%end%': exam.lessonEnd, '%count%': (exam.lessonEnd - exam.lessonStart)}) -}}
+        )
+    </div>
+    <hr>
+
+    {% if exam.supervisions|length > 0 %}
+    <p>
+        <strong>{{ 'plans.exams.supervisions'|trans }}:</strong>
+        {% for supervision in exam.supervisions %}
+            {{ supervision.teacher.acronym }}{% if not loop.last %}, {% endif %}
+        {% endfor %}
+    </p>
+    {% endif %}
+
+    {{ template.information|markdown }}
+
+    <table class="table table-bordered">
+        <colgroup>
+            <col>
+            <col>
+            <col>
+            {% for column in template.columns %}
+                <col>
+            {% endfor %}
+        </colgroup>
+        <thead>
+        <tr>
+            <th>{{ 'label.lastname'|trans }}</th>
+            <th>{{ 'label.firstname'|trans }}</th>
+            {% for column in template.columns %}
+                <th>{{ column }}</th>
+            {% endfor %}
+        </tr>
+        </thead>
+
+        <tbody>
+        {% for student in students %}
+            <tr>
+                <td>{{ student.lastname }}</td>
+                <td>
+                    {{ student.firstname }}
+
+                    {% if absentStudents[student.uuid.toString] is defined %}
+                        <span class="badge text-bg-warning">{{ 'book.attendance.type.absent'|trans }}</span>
+                    {% endif %}
+                </td>
+                {% for column in template.columns %}
+                    <td> </td>
+                {% endfor %}
+            </tr>
+        {% endfor %}
+            <tr>
+                <td colspan="{{ 3 + template.columns|length }}">
+                    <strong>{{ 'students.count'|trans({'%count%': students|length }) }}</strong>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    {% for student in students %}
+        {% if studentInformation[student.uuid.toString] is defined and studentInformation[student.uuid.toString]|length > 0 %}
+            <div class="avoid-page-break">
+                <strong>{{ student.lastname }}, {{ student.firstname }}:</strong>
+                <ul>
+                {% for info in studentInformation[student.uuid.toString] %}
+                    <li>{{ info.content }}</li>
+                {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+
+    {% endfor %}
+
+<script>
+    for(let $table of document.querySelectorAll('table')) {
+        if($table.classList.contains('table-striped')) {
+            $table.classList.remove('table-striped');
+        }
+
+        if($table.classList.contains('table-hover')) {
+            $table.classList.remove('table-hover');
+        }
+
+        if(!$table.classList.contains('table-bordered')) {
+            $table.classList.add('table-bordered');
+        }
+    }
+
+    window.print();
+</script>
+</body>

@@ -423,6 +423,12 @@ exams:
         tuition_unavailable:
             label: Unterricht nicht zugeordnet
             help: Bei diesen Klausurschreibenden konnte der Unterricht nicht zugeordnet werden
+
+    print:
+        label: Klausurdetails drucken
+        choose_template: Druckvorlage auswählen
+        choose_tuition: Unterricht auswählen
+
     export:
         title: Klausurplan
         description: "Klausurplan für %user%"
@@ -1557,6 +1563,27 @@ admin:
             error:
                 students_left: Mit der eingegebenen Einteilung würden einige Lernende nicht aufgeteilt.
                 room_unavailable: 'Raum %room% ist in der %lesson%. Stunde von %teacher% reserviert.'
+
+        print_templates:
+            label: Druckvorlagen
+            empty: Keine Druckvorlagen gefunden.
+            count: '%count% Vorlagen'
+            info: Druckvorlagen können verwendet werden, um für Klausuren entsprechende analoge Klausurzettel auszudrucken. Dies ist insbesondere dann hilfreich, wenn (fach)fremde Kolleginnen und Kollegen Aufsicht führen.
+            columns:
+                label: Zusätzliche Spalten pro Klausurschülerin/-schüler
+            page_orientation:
+                label: Ausrichtung
+            add:
+                label: Neue Druckvorlage
+                success: Druckvorlage erfolgreich gespeichert.
+            edit:
+                label: Druckvorlage bearbeiten
+                success: Druckvorlage erfolgreich aktualisiert
+            remove:
+                label: Druckvorlage löschen
+                confirm: 'Soll die Druckvorlage "%name%" wirklich gelöscht werden?'
+                success: Druckvorlage erfolgreich gelöscht
+
 
     subjects:
         label: Fächer

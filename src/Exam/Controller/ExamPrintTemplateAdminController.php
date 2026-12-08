@@ -38,11 +38,23 @@ class ExamPrintTemplateAdminController extends AbstractController {
 
     #[Route('/add', name: 'new_exam_print_template')]
     public function add(
-        Request $request
+        Request $request,
+        #[MapQueryParameter(name: 'dup')] string|null $uuidTemplateToDuplicate = null
     ): Response {
         $this->denyAccessUnlessGranted(ExamPrintTemplateVoter::New);
 
         $template = new ExamPrintTemplate();
+
+        if($uuidTemplateToDuplicate !== null) {
+            $templateToDuplicate = $this->repository->findOneByUuid($uuidTemplateToDuplicate);
+
+            if($templateToDuplicate !== null) {
+                $template->setOrientation($templateToDuplicate->getOrientation());
+                $template->setInformation($templateToDuplicate->getInformation());
+                $template->setColumns($templateToDuplicate->getColumns());
+            }
+        }
+
         $form = $this->createForm(ExamPrintTemplateType::class, $template);
         $form->handleRequest($request);
 

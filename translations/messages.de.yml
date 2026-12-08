@@ -399,6 +399,7 @@ actions:
     rename: umbenennen
     check: prüfen
     import: importieren
+    duplicate: duplizieren
 
 modal:
     close: Schließen

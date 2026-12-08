@@ -47,6 +47,10 @@
 
                                 <div class="dropdown-menu dropdown-menu-end">
                                     {% if is_granted('edit', template) %}
+                                        <a href="{{ path('new_exam_print_template', { dup: template.uuid }) }}" class="dropdown-item">
+                                            <i class="fas fa-copy"></i> {{ 'actions.duplicate'|trans }}
+                                        </a>
+
                                         <a href="{{ path('edit_exam_print_template', { uuid: template.uuid }) }}" class="dropdown-item">
                                             <i class="fas fa-edit"></i> {{ 'actions.edit'|trans }}
                                         </a>

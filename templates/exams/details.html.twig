@@ -25,7 +25,7 @@
 
                     <div class="col">
                         <select name="tuition" class="form-select form-select-sm" required>
-                            <option>{{ 'exams.print.choose_tuition'|trans }}</option>
+                            <option value="">{{ 'exams.print.choose_tuition'|trans }}</option>
                             {% for tuition in exam.tuitions %}
                                 <option value="{{ tuition.uuid }}" {% if exam.tuitions|length == 1 %}selected{% endif %}>{{ tuition.name }}</option>
                             {% endfor %}

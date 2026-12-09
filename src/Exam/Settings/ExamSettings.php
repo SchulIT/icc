@@ -114,4 +114,12 @@ class ExamSettings extends AbstractSettings {
     public function setIsRoomReservationAllowed(bool $isAllowed): void {
         $this->setValue('exams.reservation_enabled', $isAllowed);
     }
+
+    public function getDefaultTemplateUuid(): ?string {
+        return $this->getValue('exams.print_template.default', null);
+    }
+
+    public function setDefaultTemplateUuid(?string $templateUuid): void {
+        $this->setValue('exams.print_template.default', $templateUuid);
+    }
 }

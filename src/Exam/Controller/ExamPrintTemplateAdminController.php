@@ -5,8 +5,11 @@ namespace App\Exam\Controller;
 use App\Exam\Entity\ExamPrintTemplate;
 use App\Exam\Form\ExamPrintTemplateType;
 use App\Exam\Repository\ExamPrintTemplateRepositoryInterface;
+use App\Exam\Repository\ExamRepositoryInterface;
+use App\Exam\Settings\ExamSettings;
 use App\Exam\Voter\ExamPrintTemplateVoter;
 use App\Framework\Repository\PaginationQuery;
+use App\Framework\Settings\SettingsManager;
 use SchulIT\CommonBundle\Form\ConfirmType;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -27,12 +30,23 @@ class ExamPrintTemplateAdminController extends AbstractController {
 
     #[Route('', name: 'admin_print_templates')]
     public function index(
-        #[MapQueryParameter] int $page = 1
+        ExamSettings $examSettings,
+        #[MapQueryParameter] int $page = 1,
+        #[MapQueryParameter(name: '_token')] string|null $csrfToken = null,
+        #[MapQueryParameter(name: 'set_default_template')] string|null $defaultTemplateUuid = null,
     ): Response {
         $templates = $this->repository->findPaginated(new PaginationQuery(page: $page));
+        $csrfTokenId = 'default_print_template';
+
+        if(!empty($csrfToken) && $this->isCsrfTokenValid($csrfTokenId, $csrfToken) && $defaultTemplateUuid !== null) {
+            $examSettings->setDefaultTemplateUuid($defaultTemplateUuid);
+            return $this->redirectToRoute('admin_print_templates');
+        }
 
         return $this->render('admin/exams/print_templates/index.html.twig', [
-            'templates' => $templates
+            'templates' => $templates,
+            'defaultTemplateId' => $examSettings->getDefaultTemplateUuid(),
+            'csrfTokenId' => $csrfTokenId,
         ]);
     }
 

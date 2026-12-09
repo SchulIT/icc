@@ -38,6 +38,10 @@
                     <tr>
                         <td class="align-middle">
                             {{ template.name }}
+
+                            {% if defaultTemplateId == template.uuid %}
+                                <span class="badge text-bg-primary">{{ 'label.default'|trans }}</span>
+                            {% endif %}
                         </td>
                         <td class="align-middle">
                             <div class="dropdown">
@@ -46,6 +50,12 @@
                                 </button>
 
                                 <div class="dropdown-menu dropdown-menu-end">
+                                    {% if defaultTemplateId != template.uuid %}
+                                        <a href="?set_default_template={{ template.uuid }}&_token={{ csrf_token(csrfTokenId) }}" class="dropdown-item">
+                                            <i class="fas fa-check"></i> {{ 'actions.set_default'|trans }}
+                                        </a>
+                                    {% endif %}
+
                                     {% if is_granted('edit', template) %}
                                         <a href="{{ path('new_exam_print_template', { dup: template.uuid }) }}" class="dropdown-item">
                                             <i class="fas fa-copy"></i> {{ 'actions.duplicate'|trans }}

@@ -48,6 +48,7 @@ use App\Message\Entity\MessageScope;
 use App\Message\Repository\MessageRepositoryInterface;
 use App\StudentAbsence\Voter\StudentAbsenceVoter;
 use SchulIT\CommonBundle\Helper\DateHelper;
+use SchulIT\CommonBundle\Http\Attribute\NotFoundRedirect;
 use SchulIT\CommonBundle\Utils\RefererHelper;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Component\HttpFoundation\Request;
@@ -201,7 +202,7 @@ class ExamController extends AbstractControllerWithMessages {
     }
 
     #[Route(path: '/{uuid}', name: 'show_exam', requirements: ['id' => '\d+'])]
-    public function show(#[MapEntity(mapping: ['uuid' => 'uuid'])] Exam $exam, AbsenceResolver $absenceResolver, ExamRepositoryInterface $repository, StudentInformationRepositoryInterface $studentInformationRepository, ExamPrintTemplateRepositoryInterface $examPrintTemplateRepository): Response {
+    public function show(#[MapEntity(mapping: ['uuid' => 'uuid'])] Exam $exam, AbsenceResolver $absenceResolver, ExamRepositoryInterface $repository, StudentInformationRepositoryInterface $studentInformationRepository, ExamPrintTemplateRepositoryInterface $examPrintTemplateRepository, ExamSettings $examSettings): Response {
         $this->denyAccessUnlessGranted(ExamVoter::Show, $exam);
 
         /** @var Student[] $students */
@@ -253,7 +254,8 @@ class ExamController extends AbstractControllerWithMessages {
             'studentInformation' => $studentInformation,
             'relatedExams' => ArrayUtils::unique($relatedExams),
             'last_import' => $this->importDateTypeRepository->findOneByEntityClass(Exam::class),
-            'templates' => $examPrintTemplateRepository->findAll()
+            'templates' => $examPrintTemplateRepository->findAll(),
+            'defaultTemplateUuid' => $examSettings->getDefaultTemplateUuid(),
         ]);
     }
 

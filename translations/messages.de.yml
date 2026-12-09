@@ -357,6 +357,7 @@ label:
     badge:
         label: Plakette
         help: Optional. Dieser Text wird farblich neben dem eigentlichen Namen angezeigt.
+    default: Standard
 
 markdown:
     label: Markdown
@@ -400,6 +401,7 @@ actions:
     check: prüfen
     import: importieren
     duplicate: duplizieren
+    set_default: als Standard festlegen
 
 modal:
     close: Schließen

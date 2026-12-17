@@ -19,9 +19,7 @@ class MessageFileUploadType extends AbstractType {
             ->add('file', FileType::class, [
                 'label' => '',
                 'constraints' => [
-                    new File([
-                        'maxSize' => '10M'
-                    ])
+                    new File(maxSize: '10M')
                 ],
                 'required' => false
             ])
@@ -34,12 +32,8 @@ class MessageFileUploadType extends AbstractType {
                     $form->add('file', FileType::class, [
                         'label' => $fileUpload->getMessageFile()->getLabel(),
                         'constraints' => [
-                            new File([
-                                'maxSize' => '10M'
-                            ]),
-                            new FileExtension([
-                                'extensions' => explode(',', $fileUpload->getMessageFile()->getExtension())
-                            ])
+                            new File(maxSize: '10M'),
+                            new FileExtension(extensions: explode(',', $fileUpload->getMessageFile()->getExtension()))
                         ],
                         'help' => 'messages.uploads.help',
                         'help_translation_parameters' => [

@@ -50,6 +50,7 @@ roles:
   ROLE_RETURN_ITEM_CREATOR: Darf Rückgaben erstellen
 
   ROLE_STUDENT_VIEWER: Darf Lernendenübersicht einsehen
+  ROLE_STUDENT_INFO_ADMIM: Darf Infos zu Lernenden verwalten
 
 role_attribute:
   display_name: ICC Rollen

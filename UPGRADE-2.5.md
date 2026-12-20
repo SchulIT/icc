@@ -13,6 +13,8 @@ werden.
 
 ## Neue Rollen
 
+Die Rolle `ROLE_STUDENT_INFO_ADMIM` wurde eingeführt. Mit ihr können Benutzer Informationen zu Lernenden verwalten. Die Rolle inkludiert die Rolle `ROLE_STUDENT_VIEWER`.
+
 ## Gelöschte Parameter für die Konfigurationsdatei
 
 ## Neue Parameter für die Konfigurationsdatei

@@ -2,15 +2,15 @@
 
 namespace App\Student\Controller;
 
-use App\Framework\Controller\AbstractController;
-use App\Checklist\Entity\Checklist;
 use App\Checklist\Entity\ChecklistStudent;
-use App\Common\Entity\Student;
-use App\Framework\Feature\Feature;
-use App\Framework\Feature\IsFeatureEnabled;
 use App\Checklist\Repository\ChecklistStudentRepositoryInterface;
 use App\Checklist\Voter\ChecklistVoter;
+use App\Common\Entity\Student;
 use App\Common\View\Filter\SectionFilter;
+use App\Common\Voter\StudentVoter;
+use App\Framework\Controller\AbstractController;
+use App\Framework\Feature\Feature;
+use App\Framework\Feature\IsFeatureEnabled;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
@@ -27,6 +27,8 @@ class ChecklistDetailAction extends AbstractController {
         SectionFilter $sectionFilter,
         #[MapQueryParameter(filter: FILTER_DEFAULT, flags: FILTER_FLAG_EMPTY_STRING_NULL | FILTER_NULL_ON_FAILURE)] string|null $section = null,
     ): Response {
+        $this->denyAccessUnlessGranted(StudentVoter::Show, $student);
+
         $checklists = $checklistStudentRepository->findAllByStudent($student);
         $checklists = array_filter(
             $checklists,
